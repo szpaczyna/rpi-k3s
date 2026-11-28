@@ -20,7 +20,12 @@ spec:
         {{- include "media-stack.labels" (dict "name" $name "root" $) | nindent 8 }}
       annotations:
         prometheus.io/port: "{{ $.Values.exportarr.service.port }}"
+        {{- if eq $name "bazarr" }}
+        # Additional metrics take about 13s to collect, over the 10s default scrape timeout.
+        prometheus.io/scrape-slow: "true"
+        {{- else }}
         prometheus.io/scrape: "true"
+        {{- end }}
         override-url.version-checker.io/{{ $name }}: "ghcr.io/linuxserver/{{ $name }}"
     spec:
       serviceAccountName: media
@@ -125,6 +130,11 @@ spec:
         env:
         - name: PORT
           value: "{{ $.Values.exportarr.service.port }}"
+        {{- if eq $name "bazarr" }}
+        # Without this flag exportarr omits bazarr_episode_subtitles_*.
+        - name: ENABLE_ADDITIONAL_METRICS
+          value: "true"
+        {{- end }}
         - name: URL
           valueFrom:
             secretKeyRef:
