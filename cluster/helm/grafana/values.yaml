@@ -10,16 +10,25 @@ deploymentStrategy:
 
 image:
   repository: grafana/grafana
-  tag: 10.4.19-security-01
+  tag: "13.3.2"
 
+# /healthz does not wait on the database, so a long first-start migration does not restart the pod.
 livenessProbe:
+  httpGet:
+    path: /healthz
+    port: 3000
+  initialDelaySeconds: 300
+  timeoutSeconds: 30
+  periodSeconds: 30
+  failureThreshold: 10
+
+readinessProbe:
   httpGet:
     path: /api/health
     port: 3000
-  initialDelaySeconds: 60
-  timeoutSeconds: 30
+  timeoutSeconds: 5
   periodSeconds: 10
-  failureThreshold: 20
+  failureThreshold: 6
 
 testFramework:
   enabled: false
@@ -78,10 +87,10 @@ route:
 resources:
   limits:
     cpu: 1000m
-    memory: 500Mi
+    memory: 1Gi
   requests:
     cpu: 200m
-    memory: 150Mi
+    memory: 256Mi
 
 nodeSelector:
   kubernetes.io/role: worker
@@ -143,6 +152,13 @@ plugins: []
 datasources:
   datasources.yaml:
     apiVersion: 1
+    # Removed sources: provisioning deletes them by name (the API refuses provisioned ones). Idempotent.
+    deleteDatasources:
+      - {name: influxdb, orgId: 1}
+      - {name: InfluxDB_whoop, orgId: 1}
+      - {name: Elasticsearch Rsyslog, orgId: 1}
+      - {name: OpenWeather, orgId: 1}
+      - {name: PostgreSQL, orgId: 1}
     datasources:
       - name: prometheus
         access: proxy
@@ -167,31 +183,18 @@ datasources:
           maxLines: 100000
           timeout: 500
         readOnly: false
-      - name: PostgreSQL
-        type: postgres
-        typeName: PostgreSQL
-        access: proxy
-        url: morphine-postgresql-primary-hl.apps:5432
-        user: postgres
-        database: postgres
-        basicAuth: false
-        isDefault: false
-        jsonData:
-          postgresVersion: 1200
-          sslmode: disable
-          tlsAuth: false
-          tlsAuthWithCACert: false
-          tlsConfigurationMethod: file-path
-          tlsSkipVerify: true
-        readOnly: false
 
 grafana.ini:
   app_mode: production
   instance_name: grafana.lan.shpaq.org
 
+  # WAL lets readers run during a write; without it 13.x logs "database is locked" on Longhorn.
+  database:
+    wal: true
+
+  # provisioning stays at the chart default, /etc/grafana/provisioning, where the chart mounts datasources.yaml.
   paths:
     logs: /var/lib/grafana/log
-    provisioning: /var/lib/grafana/provisioning
 
   server:
     domain: grafana.lan.shpaq.org
@@ -207,7 +210,7 @@ grafana.ini:
     strict_transport_security_preload: true
     content_security_policy: true
     content_security_policy_template: |
-      script-src 'self' 'unsafe-eval' 'unsafe-inline' 'strict-dynamic' $NONCE;object-src 'none';font-src 'self';style-src 'self' 'unsafe-inline' blob:;img-src * data:;base-uri 'self';connect-src 'self' grafana.com ws://$ROOT_PATH wss://$ROOT_PATH;manifest-src 'self';media-src 'none';form-action 'self';
+      script-src 'self' 'unsafe-eval' 'unsafe-inline' 'strict-dynamic' $NONCE;object-src 'none';font-src 'self';style-src 'self' 'unsafe-inline' blob:;img-src * data: blob:;base-uri 'self';connect-src 'self' grafana.com *.cartocdn.com ws://$ROOT_PATH wss://$ROOT_PATH;manifest-src 'self';media-src 'none';form-action 'self' $FORM_ACTION_ADDITIONAL_HOSTS;
 
   snapshots:
     external_enabled: false
