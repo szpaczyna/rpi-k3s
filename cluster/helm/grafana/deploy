@@ -3,11 +3,11 @@ set -euo pipefail
 
 NAMESPACE="monitoring"
 RELEASE_NAME="grafana"
-CHART="grafana/grafana"
+CHART="grafana-community/grafana"
 
-VERSION="10.5.14"
-REPO_NAME="grafana"
-REPO_URL="https://grafana.github.io/helm-charts"
+VERSION="14.6.1"
+REPO_NAME="grafana-community"
+REPO_URL="https://grafana-community.github.io/helm-charts"
 
 if [[ -n "${REPO_NAME}" ]]; then
   if ! helm repo list -o json | jq -e --arg name "${REPO_NAME}" 'any(.[]?; .name == $name)' >/dev/null; then

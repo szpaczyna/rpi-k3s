@@ -40,6 +40,10 @@ spec:
               envFrom:
                 - secretRef:
                     name: grafana-backup-tool
+              env:
+                # The pre-check calls /api/auth/keys, which Grafana 12 removed; the tool then crashes on a bad tuple unpack.
+                - name: API_AUTH_CHECK
+                  value: "false"
               volumeMounts:
                 - mountPath: /opt/grafana-backup-tool/_OUTPUT_
                   name: grafana-storage
