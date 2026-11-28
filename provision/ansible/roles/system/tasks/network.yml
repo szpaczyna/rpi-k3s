@@ -30,3 +30,29 @@
   when:
     - system_sysctl_network.changed
     - system_bridge_nf_call_iptables_result.stat.exists
+
+- name: Check how /etc/resolv.conf is managed
+  ansible.builtin.stat:
+    path: /etc/resolv.conf
+  register: system_resolv_conf
+
+# fstab mounts NFS from the short name rpi-k3s-worker-00, which only resolves with the LAN search domain.
+- name: Set the search domain in a static /etc/resolv.conf
+  ansible.builtin.lineinfile:
+    path: /etc/resolv.conf
+    regexp: '^(domain|search)\s'
+    line: "domain {{ system_dns_domain }}"
+    insertbefore: BOF
+  when: not system_resolv_conf.stat.islnk
+
+- name: Set the search domain for systemd-resolved
+  ansible.builtin.copy:
+    dest: /etc/systemd/resolved.conf.d/10-search-domain.conf
+    content: |
+      [Resolve]
+      Domains={{ system_dns_domain }}
+    owner: root
+    group: root
+    mode: "0644"
+  when: system_resolv_conf.stat.islnk
+  notify: Restart systemd-resolved

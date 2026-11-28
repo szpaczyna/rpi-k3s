@@ -105,3 +105,7 @@ system_initramfs_check: false
 # partition and leaves an untested payload in new/ for the next reboot to try.
 # Run with -e system_initramfs_rebuild=true.
 system_initramfs_rebuild: false
+
+### DNS
+# Search domain for short host names (NFS in fstab uses them).
+system_dns_domain: lan.shpaq.org

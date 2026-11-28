@@ -24,7 +24,10 @@
   tags: ['locale']
 
 - name: Network configuration
-  ansible.builtin.include_tasks: network.yml
+  ansible.builtin.include_tasks:
+    file: network.yml
+    apply:
+      tags: ['network']
   tags: ['network']
 
 - name: Package management

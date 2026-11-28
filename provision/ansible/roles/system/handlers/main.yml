@@ -21,3 +21,8 @@
   ansible.builtin.systemd:
     name: zram-swap-config.service
     state: restarted
+
+- name: Restart systemd-resolved
+  ansible.builtin.systemd:
+    name: systemd-resolved.service
+    state: restarted
