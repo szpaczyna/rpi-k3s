@@ -132,7 +132,7 @@ media:
 
   readarr:
     enable: true
-    postgres: false
+    postgres: true
     resourceProfile: light
     service:
       port: 8787
