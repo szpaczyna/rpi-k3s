@@ -1,0 +1,34 @@
+apiVersion: ENC[AES256_GCM,data:uD8=,iv:aJF1MfeC+GIB9xB6l8sEiR1numw5Zmt2RStJNzIboTo=,tag:y70JrMgJUlZwZH4I5IkDVg==,type:str]
+kind: ENC[AES256_GCM,data:Rx7bknnB,iv:ykisQjyRBr3TVu3NiYkygTvVZpbA4gZKNmoAl/Yb6m0=,tag:y76dDf1Q4JU2nVZV+R/2Vg==,type:str]
+metadata:
+    name: ENC[AES256_GCM,data:PzqmPuNgGxpvvilAGc+yOYNia6a6HOs=,iv:UrlQnSHwbapp15br+z3eNvx9RmLaSHem+p5y3wg1bcs=,tag:Mjznzh9B0BcovUivszH8Mw==,type:str]
+    namespace: ENC[AES256_GCM,data:/Sq1+kY=,iv:fTgPfNgF2TpKinBhnUDs9vcgY05lu2YYU9mK2tH0+7w=,tag:bmt1qdE8LoZsIu1ACF2P3w==,type:str]
+type: ENC[AES256_GCM,data:xXlm5uRi,iv:25MaW2IOHR433jNXpuY1/q9i26mYM6XZx4WgideNm4E=,tag:+bpeORpwkaujFHUrOqHcnw==,type:str]
+stringData:
+    pgpass: ENC[AES256_GCM,data:OxHCqB41cFXmj2G3M5xTKd9rrvxuD6zkstcP95GgX5+Fyik4SAjwrCmpFz5V1E9kQFKWP/HFafX0QtM2ZN3EY2Yph49O+pA7pD7yAPKGiRkr,iv:NwmZZqUCp+JuLJmgazdm0llVmTRPvMkO37vlEFJKWIU=,tag:HlG/2btcuwdCLvWtq9YJDg==,type:str]
+sops:
+    lastmodified: "2026-11-29T10:28:29Z"
+    mac: ENC[AES256_GCM,data:+s//BNRHVUt+D6OKABKScLzw0u7z1uL+Dy68l6VQ64e2PkVL0POVnjNP1pcfskkE9587wrHeyHMlX5Hr6lAcEarK0DqOXinMHxiruRp/tXQfyxS0vXU7SY2taduFAy6td1x9M8KU4whyGQkNabn1gBKXt4GhfWsFrb3+5KHrgW4=,iv:81mS3sD6DjjFdsI9nXolm4P0HVjbalXX7pL0eVj/oAA=,tag:ZVz20B6vmH+gNYBPEI4OdA==,type:str]
+    pgp:
+        - created_at: "2026-11-29T10:28:29Z"
+          enc: |-
+            -----BEGIN PGP MESSAGE-----
+
+            hQIMA4APDMemWJ+LARAApZiL51ElRvEv4XUkOg/aPdXZJQ8jXeWsMp/f3Hds3hiU
+            xKC73lsqOIwjTqQfT4Zpb5DhAYV1LT7Db9jajDnwG8XWz8TH76F7yvdb+Td+nUTd
+            T9LAAdqv7j+GZovRDMAA+zxf45kRiNLgwwWzbpJUfYZwx7VL+cLT666X1xhm6SJf
+            VaTRbi1vg0aW4TLs3ynV9dyWcZQ+DOU16FxKtt3TEVlF51EoMwEcoDNA/tA8OWm9
+            KIwBzxQP9hSbKPLqfQk0KMgYkxrWxu00+eNdbpLfZpJMLxeUIADXqXLhdkAKUnMD
+            MfLBnG7qcy0G8b1AR+Jkoer6TL76KcajeP3gBOSaYaRlPvNLVw47rj19Q8ucOQBj
+            H3nsVWXuEMh9vrb9zfV3FroIDFkGlFira7IlgNZLQ3u01Hs5TPga9OPnanNFX/aY
+            s49Udb/jy7+wOOPGx2ta4I8befyAmL4ZzLvwFY4bF7NiXUUkmm1EGNRy0I7cujmA
+            oFSD0i8b6ZwqwQY0AiTVudzN+K/6xs9EoG1Eh3xoXcJCmgmZNzJP89C4OUtT5BHH
+            YzinXLIx8BVc0ug1BfDheXzNhxqEVwhlF7E6a8uY4g+MzQZrN/Lue9qOcN/MNive
+            JARwCLO4ng4a6mw0UXanIQxwh3syzU6nyxUiVhroZrZ7XemneiMz/DLGHtjprD/S
+            XgHUrBNNIRhvqi5/kJhjY/5VzZXC0hzLwwKVsvhCG605MUzNSSmG54qgqeMvZ4yg
+            S26CBPaS+NwjJqVsvDOQFbwedWbf8jI/b35urzU+YAVu30hL8fZutFMqJnU6Ky8=
+            =bfJ5
+            -----END PGP MESSAGE-----
+          fp: D6380604E0A09E002380524F0AECB9DCA67CB14C
+    unencrypted_suffix: _unencrypted
+    version: 3.13.3

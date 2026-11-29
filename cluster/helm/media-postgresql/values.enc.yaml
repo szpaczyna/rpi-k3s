@@ -1,0 +1,30 @@
+#ENC[AES256_GCM,data:4+/QPLH5VOGa6heUdo2k+n8Rw77nFbSDxMSovGxWDzEW0RvoXa308SQ=,iv:Zsn9WEIpsmuRdDd7hYIr8zEQ8DeW9Kx5iCbXrCksL1M=,tag:U8N1QqHHWjM2AVeQJ9E+5w==,type:comment]
+settings:
+    superuserPassword:
+        value: ENC[AES256_GCM,data:RdSvBhLJzt2yhfLIaF+IxJvxFoF7XvDWNKCIJFjmpcVc01sShwgfDuRVh0f+NDul,iv:yRoWnPqqZPc5Ewt87AWbZ0MN05Axm16oKKvY3I4bcJk=,tag:99/QLjLKwMSywa5D1O8Wng==,type:str]
+sops:
+    lastmodified: "2026-11-29T10:28:29Z"
+    mac: ENC[AES256_GCM,data:OGZMFVCsRTCiv1fkQozcon94J/MxvrC1RM7f5EXjqkxz886/GW/hm3V+pPDgPqUyYqtmgb7w4/19ZcKpCs2ZoNMYKYz9ehYqJQMC9UQEhAS2K1tpYR0RrLf4sexY6XApISqChfUqyp2we6QjSkiXDmuIGzrOI9+d6293i8Y23EA=,iv:Eg8txfJ0S6JO/qSxHKl12rP1tX1wALFMwU9J7DtvWGI=,tag:56aRf5byOSWmAuLNdi/KYg==,type:str]
+    pgp:
+        - created_at: "2026-11-29T10:28:29Z"
+          enc: |-
+            -----BEGIN PGP MESSAGE-----
+
+            hQIMA4APDMemWJ+LAQ/+JGX/JvWskEpjBYjyJntIbGYEZLXJhIesqUJ5iVbyXX6K
+            SMHHs0fujqq1DhDm/Qod2hH0c0qkGblMIsmngwRlPX3ijenD0WHtuhPiAUBpUdni
+            L/KbpvNX3jOKvU0e2QIYlVtK+ukPHmmnMXKPcK01mhWq9YwUeMGhFaa0+sUYV24N
+            C6Wsftf+1rsVnWmjMH7aXYNR5ncdbivclA8GdSeF+2Tcm2B6WdaywjqtVvHElMld
+            /mt5gjUn3RUJHYuLQejHmAoKMrk+sM2BBt5QuyjD2txEcMA/IXymj0u/3eBxbzL1
+            OlXOOy5zHm0/1qzJGFyAmEcusmcR/CdsO1gkwwllxJvXuckyquIZCd8WpQdZ07Nm
+            WFjpo7Wz+i0jwthHmIgCSsIyR5/gvfVF0LSDccXa2ytzNjZC+fOHMj5QcOvEVKlR
+            VU0awbDJYrC+ze5rH4WZcbPnkYsaOxcLIgFBZ+G9a0wjS43jsitzW1pT0VDwenif
+            Lso7Jot0O7cOTEi1ZKaAdaRRVCWsHYF1mIldGQVjLTjJv23zR6cm8ZpWQ4764HaP
+            LSc8XviE59csJsSSyQ8LJyCE9MQoTOyWm52E+lMKGW9hLc/Z62BEZQ2SFc6c3X22
+            K1CFOT5D+V9IQ0fxep1YtLkfczIBX124ar9qRlcEWUdnh1oNlqdl+WfvhiwaMivS
+            XgGGHANANrVV9GPzzAE+fYANU4d0+lFFgdrFpgCLJ0+sZooSocJgF8x13x6TwcqB
+            /RL1itLiEa+F6fGh8efv1wNmwwYawCaJHx5qjBp7yIZNbLh6pyqf5lEDPQZyOT4=
+            =utw1
+            -----END PGP MESSAGE-----
+          fp: D6380604E0A09E002380524F0AECB9DCA67CB14C
+    unencrypted_suffix: _unencrypted
+    version: 3.13.3

@@ -58,7 +58,7 @@
     {
       customType: "regex",
       description: "groundhog2k/postgres chart version, registryUrl pinned to groundhog2k.github.io/helm-charts",
-      managerFilePatterns: ["/^cluster/helm/apps-postgresql/deploy$/"],
+      managerFilePatterns: ["/^cluster/helm/apps-postgresql/deploy$/", "/^cluster/helm/media-postgresql/deploy$/"],
       matchStrings: ["VERSION=\"(?<currentValue>[0-9][^\"]*)\""],
       depNameTemplate: "postgres",
       registryUrlTemplate: "https://groundhog2k.github.io/helm-charts",
@@ -119,6 +119,7 @@
     "**/*pgpass*",
     "**/*-auth*",
     "cluster/helm/apps-postgresql/**",
+    "cluster/helm/media-postgresql/**",
   ],
   packageRules: [
     {

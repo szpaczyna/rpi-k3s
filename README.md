@@ -51,6 +51,7 @@
 | [speedtest](cluster/helm/speedtest) | Prometheus speedtest exporter |
 | [whoops](cluster/helm/whoops) | Whoop fitness data dashboards |
 | [apps-postgresql](cluster/helm/apps-postgresql) | PostgreSQL database (HA) |
+| [media-postgresql](cluster/helm/media-postgresql) | PostgreSQL 17 for the *arr apps |
 
 ### Retired / Not Currently Deployed
 
