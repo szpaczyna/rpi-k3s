@@ -1,4 +1,4 @@
-# PostgreSQL
+# apps-postgresql
 
 Shared PostgreSQL 18 instance for apps in namespace `apps`, deployed with the
 chart `groundhog2k/postgres` from `https://groundhog2k.github.io/helm-charts/`.
@@ -30,7 +30,7 @@ The Helm release is named `morphine`, and the Service is `morphine-postgresql`.
 
 ## Deployment
 
-    cd cluster/helm/postgresql
+    cd cluster/helm/apps-postgresql
     ./deploy
 
 The script:

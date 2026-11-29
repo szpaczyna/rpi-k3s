@@ -50,7 +50,7 @@
 | [shpaq-org](cluster/helm/shpaq-org) | Personal website |
 | [speedtest](cluster/helm/speedtest) | Prometheus speedtest exporter |
 | [whoops](cluster/helm/whoops) | Whoop fitness data dashboards |
-| [postgresql](cluster/helm/postgresql) | PostgreSQL database (HA) |
+| [apps-postgresql](cluster/helm/apps-postgresql) | PostgreSQL database (HA) |
 
 ### Retired / Not Currently Deployed
 
