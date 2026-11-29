@@ -116,9 +116,9 @@ defaultSettings:
   replicaSoftAntiAffinity: null
   replicaAutoBalance: best-effort
   storageOverProvisioningPercentage: "200"
-  # Matches the value already set on the running cluster. Without it Longhorn
-  # may schedule 2x real capacity (see the setting above) and fill a node.
-  storageMinimalAvailablePercentage: "25"
+  # Without it Longhorn may schedule 2x real capacity (see the setting above)
+  # and fill a node. 15 rather than 25 leaves room to grow volumes on worker-00.
+  storageMinimalAvailablePercentage: "15"
   upgradeChecker: false
   defaultReplicaCount: "3"
   defaultLonghornStaticStorageClass: longhorn-static
