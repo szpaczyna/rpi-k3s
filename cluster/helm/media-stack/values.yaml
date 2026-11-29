@@ -114,7 +114,7 @@ media:
 
   radarr:
     enable: true
-    postgres: false
+    postgres: true
     resourceProfile: heavy
     service:
       port: 7878
