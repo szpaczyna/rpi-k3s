@@ -184,6 +184,8 @@ transmission:
     ip: "10.0.0.45"
     port: 51413
 
+# File and console log level of the Servarr apps (app default debug).
+logLevel: info
 # Rotated files the Servarr apps keep per log file (app default 50, about 1MB each).
 logRotate: 5
 
