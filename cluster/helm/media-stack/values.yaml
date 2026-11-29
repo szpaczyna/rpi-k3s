@@ -153,7 +153,7 @@ media:
 
   sonarr:
     enable: true
-    postgres: false
+    postgres: true
     resourceProfile: medium
     service:
       port: 8989
