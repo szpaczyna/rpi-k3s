@@ -1,5 +1,5 @@
 env:
-    DATABASE_URL: ENC[AES256_GCM,data:YDvJ8ueCbJhYid1PVh7Rte7Q245N36Yg+u921ekhjQb/PS8QVVZnneS7TCfThenrJJ2t6yptMm20/zhFBVv++9Tv7NvNHQkarrIm8PjaDWPwCm9JtCREqw==,iv:38NrchtVS4xv6OO/a+5Inc9McALQKtfnHdp4QLyVqd8=,tag:Xuv4kfDETx45wO/SFgLhhg==,type:str]
+    DATABASE_URL: ENC[AES256_GCM,data:Thdj4PRW6ag5UiS2WxOUwZAnE4LgbJfkKciG97xJgkRg9oDZdW1zrMVe5j9S56509wPBA396eX/yTUkGW3zMtx4+5FmZECgLSLJ7D8+OsxnbjgGL0hOv/A4TOKVVRNTq9AtYfYFdFzo=,iv:S8KKLcgVtKI6mAL3HlMd3AQthYj+EUV4D78zq9B0aQ4=,tag:D51er+phLFZV7G94ZWmoqQ==,type:str]
     SIGNUPS_ALLOWED: ENC[AES256_GCM,data:gyzi5vo=,iv:iBVwelV+2Ad+OE2ITFIvm0deh1hoOUJsn3lx+z7I+to=,tag:PPRhZqU1jBc1hxWqB0WKLg==,type:bool]
     INVITATIONS_ALLOWED: ENC[AES256_GCM,data:k0eJpQ==,iv:ULFNkowOiJVWjGBKP0lKJX4dcIewnpLAl++pp0zmkYA=,tag:lWVv8xoVwCKlBz7FxzgujA==,type:bool]
     ADMIN_TOKEN: ENC[AES256_GCM,data:+V5D5FSM/1N3GKcXGwVfIN9n+haYWuXS1dOARjddeoOGQLX/nykKXrrGTtRl0m6p6MMuaopclKmUyklFK/lJmFnMmFYjNWCpjorJEK5lSkvtOUYSpJ/z3szZZE9Et89VLOajEjSirzWCMT8WtZUyw67++0xlEPbM7mPs7oTXE6OFdlWF9ihCGY9Bbw==,iv:2Inb7BZoRGnOfDA4isnaPx6YBydAP/5wmM4YqH+Zst4=,tag:WbQdiP+NhIH0cdc1zxlhxA==,type:str]
@@ -26,8 +26,8 @@ env:
     SSO_PKCE: ENC[AES256_GCM,data:EGt3Zg==,iv:VedYPcEdTL5cY5r+9Rk/ib9WdZQJiqYaNBFPDWI8u7k=,tag:6h5WlL1TPiuWAw3bgIK7GA==,type:bool]
     SSO_CLIENT_ID: ENC[AES256_GCM,data:P66JgeVNyx7ZEuo=,iv:hHUcxDYJcFBH8ex2ObjAJia4gzpkWHWv2XAfSxH3Q0Y=,tag:rJ36a9KbNpO1PVIAGpdR3Q==,type:str]
 sops:
-    lastmodified: "2026-11-28T11:28:53Z"
-    mac: ENC[AES256_GCM,data:QEuP+qEEYdo8yKMT51CETiG+oTu8eSjG+YBAVwaU5q91ANQxaSjLEkMp/Sp2U+UtLcRwLspytzVc/R3fj8MGxtaeGTSInpyLj2SfPUkPOmNDXtbTy+Hem8s0vWBIuOB7M8HgJxi5CpoOQeAe//LBnP0P2ExjcOOsKPJLDjhC5Lk=,iv:RC2uqaQC6ZlHh0ihLAFTSiT4b++VIIlbJBqVffa1eBY=,tag:fvH5yFgQ/eAvtH5uyh4q8g==,type:str]
+    lastmodified: "2026-11-29T08:57:47Z"
+    mac: ENC[AES256_GCM,data:B8a+PCJrWHOeDsEWlaKO+hPEf/YNCj44inIjIrcjKnVhp19HFzcAaDOx6h/w9v+wwh+4QcA9OXAUlNDlrcrjx1u0DpcbYrfmh1dIZJZsH10Jl6xKo4DG21oQtlvmwZPyKgCcCE+WR5BGZ+U9zW6iJjmlWEzBhAEl7J6Q2ibi4FI=,iv:47IAb+/TL5aIxL5uu/lYZ4dVJBbk9ei/xC49cfh0p7g=,tag:VDrO4LEcow5xk9PLqHgHGA==,type:str]
     pgp:
         - created_at: "2026-11-28T08:45:31Z"
           enc: |-
