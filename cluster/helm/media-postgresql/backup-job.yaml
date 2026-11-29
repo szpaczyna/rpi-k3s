@@ -1,0 +1,69 @@
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: media-postgres-backup
+  namespace: media
+spec:
+  schedule: "30 2 * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 2
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+          - name: media-postgres-backup
+            image: postgres:17.12
+            command: ["/bin/sh"]
+            args:
+              - "-c"
+              - |
+                [ -f /var/backups/.backup-target ] || {
+                  echo "/var/backups has no .backup-target marker, the NFS share is not mounted" >&2
+                  exit 1
+                }
+                echo "$PGPASS" > /tmp/.pgpass && chmod 600 /tmp/.pgpass
+                export PGPASSFILE=/tmp/.pgpass
+                FAILED=""
+                for DB in sonarr-main radarr-main prowlarr-main lidarr-main readarr-main bazarr; do
+                  mkdir -p /var/backups/media/"${DB}"
+                  echo "Backing up ${DB}..."
+                  OUT=/var/backups/media/"${DB}"/"${DB}"-$(date +"%Y%m%d-%H%M%S").sql
+                  # No pipe: sh has no pipefail, so a pipe would hide pg_dump failures.
+                  if pg_dump -U postgres -h media-postgresql "${DB}" > "${OUT}" && gzip "${OUT}"; then
+                    echo "  OK: ${DB}"
+                    echo "Cleaning up ${DB} backups older than 14 days"
+                    find /var/backups/media/"${DB}" -name "*.sql.gz" -type f -mtime +14 -delete
+                  else
+                    echo "  FAILED: ${DB}" >&2
+                    rm -f "${OUT}" "${OUT}.gz"
+                    FAILED="${FAILED} ${DB}"
+                  fi
+                done
+                [ -z "${FAILED}" ] || { echo "Backups failed:${FAILED}" >&2; exit 1; }
+            env:
+            - name: PGPASS
+              valueFrom:
+                secretKeyRef:
+                  name: media-postgresql-pgpass
+                  key: pgpass
+            volumeMounts:
+            - mountPath: /var/backups
+              name: postgres-storage
+            resources:
+              requests:
+                cpu: 50m
+                memory: 128Mi
+              limits:
+                cpu: 750m
+                memory: 512Mi
+          nodeSelector:
+            kubernetes.io/role: worker
+          restartPolicy: Never
+          volumes:
+          - name: postgres-storage
+            hostPath:
+              path: /data/nfs/postgres-backups
+              type: Directory

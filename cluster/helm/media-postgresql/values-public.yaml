@@ -1,0 +1,277 @@
+---
+## groundhog2k/postgres - public values
+## Release name: media-postgresql
+## Namespace: media
+
+## PostgreSQL 17: Lidarr's migration is not guaranteed on 18 and Readarr
+## documents 15-17. Renovate ignores this directory, so the tag stays pinned.
+image:
+  registry: "docker.io"
+  repository: "postgres"
+  tag: "17.12"
+  pullPolicy: IfNotPresent
+
+fullnameOverride: "media-postgresql"
+
+serviceAccount:
+  create: true
+  annotations: {}
+  name: ""
+
+## Pod security context (official postgres image runs as uid/gid 999)
+podSecurityContext:
+  fsGroup: 999
+  supplementalGroups:
+    - 999
+
+securityContext:
+  allowPrivilegeEscalation: false
+  privileged: false
+  readOnlyRootFilesystem: true
+  runAsNonRoot: true
+  runAsGroup: 999
+  runAsUser: 999
+  capabilities:
+    drop:
+      - ALL
+
+## The media apps use the Service name; the LAN IP is for admin tools and pgloader.
+service:
+  type: LoadBalancer
+  port: 5432
+  loadBalancerIP: "10.0.0.43"
+  annotations: {}
+  labels: {}
+
+resources:
+  requests:
+    memory: 192Mi
+    cpu: 100m
+  limits:
+    memory: 512Mi
+    cpu: 1000m
+
+nodeSelector:
+  kubernetes.io/role: worker
+
+tolerations: []
+affinity: {}
+
+podManagementPolicy: OrderedReady
+updateStrategyType: RollingUpdate
+
+## Pod annotations for Prometheus kubernetes-pods job discovery
+podAnnotations:
+  prometheus.io/scrape: "true"
+  prometheus.io/port: "9187"
+  prometheus.io/path: "/metrics"
+
+settings:
+  authMethod: "scram-sha-256"
+  initDbArgs: "--auth-local=trust --auth-host=scram-sha-256 --encoding=UTF8 --locale=en_US.UTF-8"
+  dataDir: "/var/lib/postgresql/data"
+  pgDir: "pg"
+
+## One password per app, read by 10-media-dbs.sh at init and by media-stack.
+extraEnvSecrets:
+  - media-postgresql-users
+
+## Runs once, on an empty data directory. Password changes after that need ALTER ROLE.
+customScripts:
+  10-media-dbs.sh: |
+    #!/bin/bash
+    set -euo pipefail
+
+    create() {
+      local role="$1" password="$2"
+      shift 2
+      psql -v ON_ERROR_STOP=1 --username "${POSTGRES_USER:-postgres}" \
+        -v role="${role}" -v pw="${password}" <<'EOSQL'
+    CREATE ROLE :"role" LOGIN PASSWORD :'pw';
+    EOSQL
+      for db in "$@"; do
+        psql -v ON_ERROR_STOP=1 --username "${POSTGRES_USER:-postgres}" \
+          -v role="${role}" -v db="${db}" <<'EOSQL'
+    CREATE DATABASE :"db" OWNER :"role";
+    REVOKE CONNECT ON DATABASE :"db" FROM PUBLIC;
+    GRANT CONNECT ON DATABASE :"db" TO :"role";
+    EOSQL
+      done
+    }
+
+    create sonarr "${SONARR_DB_PASSWORD}" sonarr-main sonarr-log
+    create radarr "${RADARR_DB_PASSWORD}" radarr-main radarr-log
+    create prowlarr "${PROWLARR_DB_PASSWORD}" prowlarr-main prowlarr-log
+    create lidarr "${LIDARR_DB_PASSWORD}" lidarr-main lidarr-log
+    create readarr "${READARR_DB_PASSWORD}" readarr-main readarr-log readarr-cache
+    create bazarr "${BAZARR_DB_PASSWORD}" bazarr
+
+## The chart writes customConfig to /etc/postgresql/postgresql.conf but starts
+## postgres with the data directory's own file, so point it at the chart's file.
+args:
+  - "-c"
+  - "config_file=/etc/postgresql/postgresql.conf"
+
+## Sized for six small *arr databases inside a 512Mi limit.
+customConfig: |
+  # Connection
+  listen_addresses = '*'
+  port = 5432
+  max_connections = 100
+  password_encryption = 'scram-sha-256'
+  # Managed in hba-configmap.yaml instead of the copy initdb leaves in the data directory.
+  hba_file = '/etc/postgresql-hba/pg_hba.conf'
+
+  # Memory
+  shared_buffers = 128MB
+  effective_cache_size = 384MB
+  work_mem = 4MB
+  maintenance_work_mem = 64MB
+  temp_buffers = 8MB
+  max_stack_depth = 4MB
+  wal_buffers = 4MB
+  huge_pages = off
+
+  # WAL - single node, no replication
+  wal_level = minimal
+  max_wal_senders = 0
+  max_wal_size = 256MB
+  min_wal_size = 64MB
+  fsync = on
+  synchronous_commit = off
+  full_page_writes = on
+  wal_compression = on
+  checkpoint_timeout = 10min
+  checkpoint_completion_target = 0.9
+
+  # Query planner - Longhorn SSD storage
+  random_page_cost = 1.5
+  seq_page_cost = 1.0
+  effective_io_concurrency = 200
+  default_statistics_target = 100
+
+  # Autovacuum
+  autovacuum = on
+  autovacuum_max_workers = 2
+  autovacuum_naptime = 30s
+  autovacuum_vacuum_threshold = 50
+  autovacuum_vacuum_scale_factor = 0.1
+  autovacuum_analyze_threshold = 50
+  autovacuum_analyze_scale_factor = 0.05
+
+  # Logging - stderr for Kubernetes log collection
+  log_destination = 'stderr'
+  logging_collector = off
+  log_min_messages = warning
+  log_min_error_statement = error
+  log_min_duration_statement = 1000
+  log_line_prefix = '%m [%p] %u@%d '
+  log_lock_waits = on
+  log_statement = 'ddl'
+  log_connections = off
+  log_disconnections = off
+  log_hostname = off
+  log_timezone = 'UTC'
+
+  # Misc
+  shared_memory_type = mmap
+  dynamic_shared_memory_type = posix
+  max_prepared_transactions = 0
+  hot_standby = off
+  timezone = 'UTC'
+  datestyle = 'iso, mdy'
+  lc_messages = 'en_US.UTF-8'
+  lc_monetary = 'en_US.UTF-8'
+  lc_numeric = 'en_US.UTF-8'
+  lc_time = 'en_US.UTF-8'
+
+startupProbe:
+  enabled: true
+  initialDelaySeconds: 10
+  timeoutSeconds: 5
+  failureThreshold: 30
+  periodSeconds: 10
+
+livenessProbe:
+  enabled: true
+  initialDelaySeconds: 30
+  timeoutSeconds: 5
+  failureThreshold: 6
+  periodSeconds: 10
+
+readinessProbe:
+  enabled: true
+  initialDelaySeconds: 5
+  timeoutSeconds: 5
+  failureThreshold: 6
+  periodSeconds: 10
+
+## Metrics exporter as sidecar
+extraContainers:
+  - name: metrics
+    image: prometheuscommunity/postgres-exporter:v0.20.1
+    command:
+      - sh
+      - -c
+      - |
+        echo '{}' > /tmp/postgres_exporter.yml && exec postgres_exporter \
+          --config.file=/tmp/postgres_exporter.yml \
+          --collector.stat_checkpointer \
+          --collector.postmaster \
+          --collector.stat_activity_autovacuum \
+          --collector.stat_wal_receiver \
+          --no-collector.replication
+    ports:
+      - name: metrics
+        containerPort: 9187
+        protocol: TCP
+    env:
+      - name: PG_PASSWORD
+        valueFrom:
+          secretKeyRef:
+            name: media-postgresql
+            key: POSTGRES_PASSWORD
+      - name: DATA_SOURCE_NAME
+        value: "postgresql://postgres:$(PG_PASSWORD)@127.0.0.1:5432/postgres?sslmode=disable"
+    resources:
+      requests:
+        cpu: 30m
+        memory: 48Mi
+      limits:
+        cpu: 200m
+        memory: 128Mi
+    livenessProbe:
+      httpGet:
+        path: /metrics
+        port: 9187
+      initialDelaySeconds: 15
+      periodSeconds: 30
+      timeoutSeconds: 5
+    readinessProbe:
+      httpGet:
+        path: /metrics
+        port: 9187
+      initialDelaySeconds: 10
+      periodSeconds: 10
+      timeoutSeconds: 5
+
+storage:
+  requestedSize: "2Gi"
+  className: "longhorn"
+  accessModes:
+    - ReadWriteOnce
+  annotations: {}
+  labels: {}
+
+## pg_hba.conf from hba-configmap.yaml, applied by deploy before the chart
+extraConfigs:
+  - name: media-postgresql-hba
+    mountPath: /etc/postgresql-hba
+    defaultMode: 0444
+
+extraInitContainers: []
+
+env: []
+
+## Network policy - disabled (prometheus needs access)
+networkPolicy: {}

@@ -16,6 +16,7 @@ layout: default
   - [speedtest](https://github.com/szpaczyna/rpi-k3s/tree/main/cluster/helm/speedtest) - Prometheus speedtest exporter
   - [whoops](https://github.com/szpaczyna/rpi-k3s/tree/main/cluster/helm/whoops) - Whoop fitness data dashboards
   - [apps-postgresql](https://github.com/szpaczyna/rpi-k3s/tree/main/cluster/helm/apps-postgresql) - PostgreSQL database (HA)
+  - [media-postgresql](https://github.com/szpaczyna/rpi-k3s/tree/main/cluster/helm/media-postgresql) - PostgreSQL 17 for the *arr apps
 
 - Retired / Not Currently Deployed: moved to
   [k3s-old-stuff](https://github.com/szpaczyna/k3s-old-stuff)
