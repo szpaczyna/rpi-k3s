@@ -54,7 +54,10 @@ resourceProfiles:
       memory: 384Mi
 
 # The *arr apps set <APP>__AUTH__METHOD=External because Authelia
-# forward-auth on the route replaces their own login.
+# forward-auth on the route replaces their own login. URLBASE matches the
+# unstripped /<app> route prefix, and APIKEY pins the key the exporter,
+# homepage and Prowlarr read from media-exporter, so a regenerated config.xml
+# keeps both.
 media:
   bazarr:
     enable: true
@@ -78,6 +81,13 @@ media:
     env:
       - name: LIDARR__AUTH__METHOD
         value: External
+      - name: LIDARR__SERVER__URLBASE
+        value: /lidarr
+      - name: LIDARR__AUTH__APIKEY
+        valueFrom:
+          secretKeyRef:
+            name: media-exporter
+            key: LIDARR_APIKEY
 
   prowlarr:
     enable: true
@@ -88,6 +98,13 @@ media:
     env:
       - name: PROWLARR__AUTH__METHOD
         value: External
+      - name: PROWLARR__SERVER__URLBASE
+        value: /prowlarr
+      - name: PROWLARR__AUTH__APIKEY
+        valueFrom:
+          secretKeyRef:
+            name: media-exporter
+            key: PROWLARR_APIKEY
 
   radarr:
     enable: true
@@ -98,6 +115,13 @@ media:
     env:
       - name: RADARR__AUTH__METHOD
         value: External
+      - name: RADARR__SERVER__URLBASE
+        value: /radarr
+      - name: RADARR__AUTH__APIKEY
+        valueFrom:
+          secretKeyRef:
+            name: media-exporter
+            key: RADARR_APIKEY
 
   readarr:
     enable: true
@@ -109,7 +133,8 @@ media:
     env:
       - name: READARR__AUTH__METHOD
         value: External
-      # The config volume was recreated with a new key; pin the one the exporter, homepage and Prowlarr use.
+      - name: READARR__SERVER__URLBASE
+        value: /readarr
       - name: READARR__AUTH__APIKEY
         valueFrom:
           secretKeyRef:
@@ -125,6 +150,13 @@ media:
     env:
       - name: SONARR__AUTH__METHOD
         value: External
+      - name: SONARR__SERVER__URLBASE
+        value: /sonarr
+      - name: SONARR__AUTH__APIKEY
+        valueFrom:
+          secretKeyRef:
+            name: media-exporter
+            key: SONARR_APIKEY
 
 transmission:
   flood:
