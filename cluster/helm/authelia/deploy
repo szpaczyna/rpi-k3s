@@ -5,7 +5,7 @@ NAMESPACE="auth"
 RELEASE_NAME="authelia"
 CHART="authelia/authelia"
 
-VERSION="0.11.22"
+VERSION="0.11.23"
 REPO_NAME="authelia"
 REPO_URL="https://charts.authelia.com"
 
