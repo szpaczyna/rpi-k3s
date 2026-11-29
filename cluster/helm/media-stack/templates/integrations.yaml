@@ -1,0 +1,89 @@
+{{- if .Values.integrations.enabled }}
+{{- $apps := dict }}
+{{- range $name, $svc := .Values.media }}
+{{- if $svc.enable }}
+{{- $_ := set $apps $name (dict "port" $svc.service.port) }}
+{{- end }}
+{{- end }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: media-integrations
+  labels:
+    {{- include "media-stack.labels" (dict "name" "integrations" "root" $) | nindent 4 }}
+data:
+  config.json: {{ dict "integrations" (omit .Values.integrations "enabled" "image") "apps" $apps | toJson | quote }}
+  sync_integrations.py: |
+    {{- .Files.Get "files/sync_integrations.py" | nindent 4 }}
+---
+# Runs after every install and upgrade, so a changed key or URL reaches
+# Prowlarr and Bazarr without a manual step.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: media-integrations-sync
+  labels:
+    {{- include "media-stack.labels" (dict "name" "integrations" "root" $) | nindent 4 }}
+  annotations:
+    helm.sh/hook: post-install,post-upgrade
+    helm.sh/hook-delete-policy: before-hook-creation
+spec:
+  backoffLimit: 2
+  ttlSecondsAfterFinished: 86400
+  template:
+    metadata:
+      labels:
+        {{- include "media-stack.labels" (dict "name" "integrations" "root" $) | nindent 8 }}
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: {{ .Values.global.runAsUser }}
+        runAsGroup: {{ .Values.global.runAsGroup }}
+      {{- if .Values.global.nodeSelector }}
+      nodeSelector:
+        {{- toYaml .Values.global.nodeSelector | nindent 8 }}
+      {{- end }}
+      containers:
+        - name: sync
+          image: "{{ printf "%s:%s" .Values.integrations.image.repository .Values.integrations.image.tag }}"
+          command: ["python3", "/scripts/sync_integrations.py"]
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          env:
+            - name: PYTHONDONTWRITEBYTECODE
+              value: "1"
+            - name: CONFIG
+              valueFrom:
+                configMapKeyRef:
+                  name: media-integrations
+                  key: config.json
+            - name: PROWLARR_API
+              value: "http://prowlarr:{{ .Values.media.prowlarr.service.port }}/prowlarr"
+            - name: BAZARR_API
+              value: "http://bazarr:{{ .Values.media.bazarr.service.port }}/bazarr"
+            {{- range $name, $svc := .Values.media }}
+            {{- if $svc.enable }}
+            - name: {{ printf "%s_APIKEY" (upper $name) }}
+              valueFrom:
+                secretKeyRef:
+                  name: media-exporter
+                  key: {{ printf "%s_APIKEY" (upper $name) }}
+            {{- end }}
+            {{- end }}
+          resources:
+            {{- include "media-stack.resources" (dict "profile" "exportarr" "root" $) | nindent 12 }}
+          volumeMounts:
+            - name: scripts
+              mountPath: /scripts
+              readOnly: true
+      volumes:
+        - name: scripts
+          configMap:
+            name: media-integrations
+{{- end }}

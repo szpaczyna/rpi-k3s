@@ -2,3 +2,6 @@
 # kind has no media-postgresql, so the apps stay on SQLite in CI.
 postgres:
   enabled: false
+# No Prowlarr or Bazarr API to talk to in kind.
+integrations:
+  enabled: false

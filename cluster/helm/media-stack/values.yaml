@@ -191,6 +191,30 @@ postgres:
   port: 5432
   secretName: media-postgresql-users  # pragma: allowlist secret
 
+# Prowlarr and Bazarr keep their own copies of the other apps' URLs and keys.
+# A post-install/post-upgrade Job (templates/integrations.yaml) sets them from
+# here and media-exporter; ./sync-integrations.sh does the same ad hoc.
+integrations:
+  enabled: true
+  image:
+    repository: python
+    tag: "3.14-alpine"
+  prowlarr:
+    syncLevel: fullSync
+    apps:
+      sonarr:
+        syncCategories: [5000, 5010, 5020, 5030, 5040, 5045, 5050, 5090]
+        animeSyncCategories: [5070]
+      radarr:
+        syncCategories: [2000, 2010, 2020, 2030, 2040, 2045, 2050, 2060, 2070, 2080, 2090]
+      lidarr:
+        syncCategories: [3000, 3010, 3030, 3040, 3050, 3060]
+      readarr:
+        syncCategories: [3030, 7000, 7010, 7020, 7030, 7040, 7050, 7060]
+  bazarr:
+    sonarr: true
+    radarr: true
+
 exportarr:
   service:
     port: 9707
