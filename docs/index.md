@@ -15,7 +15,7 @@ layout: default
   - [shpaq-org](https://github.com/szpaczyna/rpi-k3s/tree/main/cluster/helm/shpaq-org) - Personal website
   - [speedtest](https://github.com/szpaczyna/rpi-k3s/tree/main/cluster/helm/speedtest) - Prometheus speedtest exporter
   - [whoops](https://github.com/szpaczyna/rpi-k3s/tree/main/cluster/helm/whoops) - Whoop fitness data dashboards
-  - [postgresql](https://github.com/szpaczyna/rpi-k3s/tree/main/cluster/helm/postgresql) - PostgreSQL database (HA)
+  - [apps-postgresql](https://github.com/szpaczyna/rpi-k3s/tree/main/cluster/helm/apps-postgresql) - PostgreSQL database (HA)
 
 - Retired / Not Currently Deployed: moved to
   [k3s-old-stuff](https://github.com/szpaczyna/k3s-old-stuff)
