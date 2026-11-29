@@ -241,7 +241,7 @@ extraContainers:
 
 ## Storage - Longhorn SSD
 storage:
-  requestedSize: "6Gi"
+  requestedSize: "10Gi"
   className: "longhorn"
   accessModes:
     - ReadWriteOnce
@@ -253,6 +253,12 @@ extraInitContainers: []
 
 ## Additional environment variables
 env: []
+
+## The chart writes customConfig to /etc/postgresql/postgresql.conf but starts
+## postgres with the data directory's own file, so point it at the chart's file.
+args:
+  - "-c"
+  - "config_file=/etc/postgresql/postgresql.conf"
 
 ## Network policy - disabled (prometheus needs access)
 networkPolicy: {}
