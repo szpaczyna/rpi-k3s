@@ -12,6 +12,8 @@ kubectl apply -f <(sops -d ./exporter-secret.enc.yaml) -n "${NAMESPACE}"
 HELM_ARGS=(upgrade --install "${RELEASE_NAME}" "${CHART}"
   --namespace "${NAMESPACE}"
   --create-namespace
-  --values values.yaml)
+  --values values.yaml
+  # The integrations hook waits for Prowlarr and Bazarr to come back after the rollout.
+  --timeout 10m)
 
 helm "${HELM_ARGS[@]}"

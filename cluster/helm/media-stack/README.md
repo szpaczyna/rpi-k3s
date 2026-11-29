@@ -67,6 +67,34 @@ Transmission keeps its specialized template and is enabled via `transmission.ena
 Calibre-Web was extracted into its own standalone chart; it is currently
 moved to `~/git/k3s-old-stuff` (see that repo).
 
+### Integrations
+
+Prowlarr and Bazarr store the other apps' URLs and API keys in their own
+databases, so a new key in `media-exporter` does not reach them by itself.
+`integrations:` in `values.yaml` declares them:
+
+- `integrations.prowlarr.apps.<app>`: one Prowlarr application per entry, with
+  the Service URL (`http://<app>:<port>/<app>`), the key from `media-exporter`,
+  `syncLevel` and any other field of the application (`syncCategories`,
+  `animeSyncCategories`, ...).
+- `integrations.bazarr.sonarr|radarr`: Bazarr's connection to Sonarr and Radarr.
+
+The Job `media-integrations-sync` (`templates/integrations.yaml`, script in
+`files/sync_integrations.py`) applies them after every install and upgrade,
+then starts Prowlarr's indexer sync. It waits for the apps to answer, so
+`deploy` passes `--timeout 10m`. Check the result with:
+
+    kubectl -n media logs job/media-integrations-sync
+
+To run the same sync without a deploy:
+
+    ./sync-integrations.sh
+
+It port-forwards to Prowlarr and Bazarr and needs `kubectl`, `yq`, `jq` and
+`python3`. Neither path prints a key.
+
+Indexer definitions stay in Prowlarr; only the application side is declared here.
+
 ## Uninstallation
 
 To uninstall the media stack, run:
