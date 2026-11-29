@@ -28,7 +28,7 @@ gitea:
             HOST: ENC[AES256_GCM,data:qkHfZcu/xMAVHhiDEvHMnyoQkF2O3jYm,iv:H1cw0wZU/NisG9YvMl2gSGlFRoLthuSMnFuWbOgkehA=,tag:DLdfTYXSVeZ5QryI7mSPNg==,type:str]
             NAME: ENC[AES256_GCM,data:aIbm6bI=,iv:h3RLCGaxFPc3By8TxMPKyRrhzFXfp6QdUxi2yjmG1T4=,tag:G/skSyCzTIhtb0zuvmFvpA==,type:str]
             USER: ENC[AES256_GCM,data:2cwxlgs=,iv:I23M4Sod8WTuHHgf8XTBh4zJnuj+skPG+x5yMc3+UtQ=,tag:XQGcvI+U9nOZpvbfw5O9gg==,type:str]
-            PASSWD: ENC[AES256_GCM,data:mzZiKeYxIUlKBtWmJgaeNfkSijoT+3rzWQVgFa/Y+C0=,iv:P/zs57+P+XK+PzncpEMe8Vn0sQK7QLN5dO85bnJnyYM=,tag:wd9HiUts6Rq/Bj9djw1VAA==,type:str]
+            PASSWD: ENC[AES256_GCM,data:CLwQXO4wpcyuq4ZCslcH+XniPXLbtw+DV84QYSav7YuICuzHet7foLVledrBa0qU,iv:9gWdZbjXVBX/Mttr8m/z+Y6OYaItdio+khaPgBoGifA=,tag:fFuJ+Cl+9h3XlxgndMKeNQ==,type:str]
             SCHEMA: ENC[AES256_GCM,data:MkMd5xRc,iv:7NnKBC6JhJDE5Y7xMvoWmwoaadiP6ijVGnc2WNLAhco=,tag:iNGHJAkwadzeR1xEhpRu4A==,type:str]
             LOG_SQL: ENC[AES256_GCM,data:X13LMiQ=,iv:sh0enhfAY4xYyQoHiEGLhTq06BtLP6vtOCMCODtxp8A=,tag:pH4n2/weKhwhqmOYEYflag==,type:bool]
         log:
@@ -80,8 +80,8 @@ gitea:
         skipLocal2fa: ENC[AES256_GCM,data:2l7Bhg==,iv:cwpIXymfiRebVTVxBWcFHQt3cd46TCcAJziYsW/flaA=,tag:0H/YniP4q7FVWP0b/G5TdA==,type:bool]
         secret: ENC[AES256_GCM,data:cvhAM04mqCg7JQmTK5WNsqYU6ffjf+1prO7mOrR9RUvKhqEwMLgddYccrUTCg2V6ThGx0+97b3WZB/IMSkx65oC9b22ErilD,iv:X+WRCaTegJoUzduvKJDqYFJtvZnLNMVq/KHFA0kLJdU=,tag:treF0j42o0oO+eriTz0Iaw==,type:str]
 sops:
-    lastmodified: "2026-11-28T11:52:17Z"
-    mac: ENC[AES256_GCM,data:RGr12D6+iH3ucjbRG0ak75wpDm/i84uRDkN/q2Qzxf73uHHqcEbw0wB3CZMrgLPLgbuJjrtOimHSiLBjtypqpMM5t66PF0vcjbUt/Rd/QZxMRfWEgNM7gA5mx1StSTCpKKZNtvNqBu0yHtYeGGXfYr/EZgV3gpdRi9640uzqqlA=,iv:1PaHMR33Z4JgbTxsrMRssp3JE9l/YhkwiT2IRfSDyoQ=,tag:miqI2NtWR2QQ+GIm6UutwQ==,type:str]
+    lastmodified: "2026-11-29T08:57:48Z"
+    mac: ENC[AES256_GCM,data:BI0Pfjpe92eYqNiQZ7jHGknc+WA7ZNwpGopXTPG1nspJVO3Gg5i6kbzSXOsDhnT6KwWz2Cqe4XjJ6kw6rR7ZRzO2u43zIS5Z1tFfVXeV/AJSqHiHMbBtgV8zvEba0QblSCLDXA9KsS/uxJkU2ONfyWlx56qatbCq1DZdfDDVGLw=,iv:DOo72/S6iuhMyhFG+B8InWyz5qJecwYCcNWj7/OYa2Y=,tag:USWuF6PH4a69fhxU+3ZI9Q==,type:str]
     pgp:
         - created_at: "2026-11-28T11:52:17Z"
           enc: |-
