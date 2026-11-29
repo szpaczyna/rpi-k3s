@@ -61,7 +61,7 @@ resourceProfiles:
 media:
   bazarr:
     enable: true
-    postgres: false
+    postgres: true
     resourceProfile: heavy
     service:
       port: 6767
