@@ -20,8 +20,7 @@ spec:
         {{- include "media-stack.labels" (dict "name" $name "root" $) | nindent 8 }}
       annotations:
         prometheus.io/port: "{{ $.Values.exportarr.service.port }}"
-        {{- if eq $name "bazarr" }}
-        # Additional metrics take about 13s to collect, over the 10s default scrape timeout.
+        {{- if $svc.scrapeSlow }}
         prometheus.io/scrape-slow: "true"
         {{- else }}
         prometheus.io/scrape: "true"
