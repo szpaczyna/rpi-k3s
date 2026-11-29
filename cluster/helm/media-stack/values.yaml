@@ -65,6 +65,9 @@ media:
     service:
       port: 6767
     storageSize: 1Gi
+    # Additional metrics take about 13s to collect, over the 10s default scrape
+    # timeout, so Prometheus scrapes this pod in kubernetes-pods-slow.
+    scrapeSlow: true
     # Persisted as base_url in bazarr's own config.yaml. It makes bazarr emit
     # absolute URLs that already carry the /bazarr prefix, which the landing
     # page links rely on.
@@ -129,6 +132,8 @@ media:
     service:
       port: 8787
     storageSize: 2Gi
+    # exportarr's /api/v1/book call takes about 40s on this library.
+    scrapeSlow: true
     # bookshelf keeps Readarr's config section, so the prefix stays READARR.
     env:
       - name: READARR__AUTH__METHOD

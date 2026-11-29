@@ -603,6 +603,11 @@ serverFiles:
       #       regex: Pending|Succeeded|Failed|Completed
       #       action: drop
 
+# Merged into the chart's own job; exportarr needs about 40s for readarr.
+scrapeConfigs:
+  kubernetes-pods-slow:
+    scrape_timeout: 45s
+
 extraScrapeConfigs: |
   - job_name: 'metallb'
     kubernetes_sd_configs:
