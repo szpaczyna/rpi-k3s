@@ -61,6 +61,7 @@ resourceProfiles:
 media:
   bazarr:
     enable: true
+    postgres: false
     resourceProfile: heavy
     service:
       port: 6767
@@ -77,6 +78,7 @@ media:
 
   lidarr:
     enable: true
+    postgres: false
     resourceProfile: medium
     service:
       port: 8686
@@ -94,6 +96,7 @@ media:
 
   prowlarr:
     enable: true
+    postgres: false
     resourceProfile: medium
     service:
       port: 9696
@@ -111,6 +114,7 @@ media:
 
   radarr:
     enable: true
+    postgres: false
     resourceProfile: heavy
     service:
       port: 7878
@@ -128,6 +132,7 @@ media:
 
   readarr:
     enable: true
+    postgres: false
     resourceProfile: light
     service:
       port: 8787
@@ -148,6 +153,7 @@ media:
 
   sonarr:
     enable: true
+    postgres: false
     resourceProfile: medium
     service:
       port: 8989
@@ -177,6 +183,13 @@ transmission:
   loadbalancer:
     ip: "10.0.0.45"
     port: 51413
+
+# media-postgresql; an app switches with media.<app>.postgres: true.
+postgres:
+  enabled: true
+  host: media-postgresql
+  port: 5432
+  secretName: media-postgresql-users  # pragma: allowlist secret
 
 exportarr:
   service:

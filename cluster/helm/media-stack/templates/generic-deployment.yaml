@@ -63,6 +63,9 @@ spec:
         {{- with $svc.env }}
         {{- toYaml . | nindent 8 }}
         {{- end }}
+        {{- if and $.Values.postgres.enabled $svc.postgres }}
+        {{- include "media-stack.postgresEnv" (dict "name" $name "root" $) | nindent 8 }}
+        {{- end }}
         ports:
         - name: {{ $name }}
           containerPort: {{ $svc.service.port }}
