@@ -58,3 +58,48 @@ app.kubernetes.io/managed-by: {{ .root.Release.Service }}
 {{- end -}}
 {{- toYaml $resources -}}
 {{- end -}}
+
+{{- /*
+  Database env for an app with media.<app>.postgres: true. Servarr apps read
+  <APP>__POSTGRES__*, bazarr reads POSTGRES_*. Pass name and root:
+  {{ include "media-stack.postgresEnv" (dict "name" $name "root" $) }}
+*/ -}}
+{{- define "media-stack.postgresEnv" -}}
+{{- $pg := .root.Values.postgres -}}
+{{- $password := dict "valueFrom" (dict "secretKeyRef" (dict "name" $pg.secretName "key" (printf "%s_DB_PASSWORD" (upper .name)))) -}}
+{{- if eq .name "bazarr" }}
+- name: POSTGRES_ENABLED
+  value: "true"
+- name: POSTGRES_HOST
+  value: {{ $pg.host | quote }}
+- name: POSTGRES_PORT
+  value: {{ $pg.port | quote }}
+- name: POSTGRES_DATABASE
+  value: bazarr
+- name: POSTGRES_USERNAME
+  value: bazarr
+- name: POSTGRES_PASSWORD
+{{ toYaml $password | indent 2 }}
+# psycopg2 otherwise looks for a client certificate under /root, which uid 568 cannot read.
+- name: PGSSLCERT
+  value: /tmp/postgresql.crt
+{{- else }}
+{{- $prefix := printf "%s__POSTGRES__" (upper .name) }}
+- name: {{ $prefix }}HOST
+  value: {{ $pg.host | quote }}
+- name: {{ $prefix }}PORT
+  value: {{ $pg.port | quote }}
+- name: {{ $prefix }}USER
+  value: {{ .name }}
+- name: {{ $prefix }}PASSWORD
+{{ toYaml $password | indent 2 }}
+- name: {{ $prefix }}MAINDB
+  value: {{ printf "%s-main" .name }}
+- name: {{ $prefix }}LOGDB
+  value: {{ printf "%s-log" .name }}
+{{- if eq .name "readarr" }}
+- name: {{ $prefix }}CACHEDB
+  value: readarr-cache
+{{- end }}
+{{- end }}
+{{- end -}}
