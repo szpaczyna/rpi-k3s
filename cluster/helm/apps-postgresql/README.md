@@ -13,6 +13,7 @@ The Helm release is named `morphine`, and the Service is `morphine-postgresql`.
 | `deploy` | Deploy script (repo, helm install, backup jobs) |
 | `backup-job.yaml` | CronJob `postgres-backup`, runs daily at 02:00. Dumps `grafana`, `bitwarden`, `gitea`, `whoops` |
 | `backup-full-job.yaml` | CronJob `postgres-full-backup`, runs daily at 01:00 |
+| `hba-configmap.yaml` | ConfigMap `morphine-postgresql-hba` with `pg_hba.conf` (all host rules `scram-sha-256`), mounted at `/etc/postgresql-hba` |
 | `pgpass.enc.yaml` | Encrypted Secret for the backup jobs. Not applied by `deploy` |
 | `databases.enc.sql` | SOPS-encrypted SQL file. Not applied by `deploy` |
 | `run_client.sh` | Opens an interactive `psql` session from a throwaway pod |

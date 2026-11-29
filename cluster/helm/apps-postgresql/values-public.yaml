@@ -99,6 +99,8 @@ customConfig: |
   port = 5432
   max_connections = 50
   password_encryption = 'scram-sha-256'
+  # Managed in hba-configmap.yaml instead of the copy initdb left in the data directory.
+  hba_file = '/etc/postgresql-hba/pg_hba.conf'
 
   # Memory - tuned for 2GB container limit
   # 25% of container RAM for shared_buffers
@@ -247,6 +249,12 @@ storage:
     - ReadWriteOnce
   annotations: {}
   labels: {}
+
+## pg_hba.conf from hba-configmap.yaml, applied by deploy before the chart
+extraConfigs:
+  - name: morphine-postgresql-hba
+    mountPath: /etc/postgresql-hba
+    defaultMode: 0444
 
 ## Extra init container not needed
 extraInitContainers: []

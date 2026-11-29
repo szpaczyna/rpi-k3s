@@ -17,6 +17,9 @@ fi
 
 kubectl create namespace "${NAMESPACE}" --dry-run=client -o yaml | kubectl apply -f -
 
+# The pod mounts this ConfigMap, so it has to exist before the chart rolls out.
+kubectl apply -f hba-configmap.yaml -n "${NAMESPACE}"
+
 HELM_ARGS=(upgrade --install "${RELEASE_NAME}" "${CHART}"
   --namespace "${NAMESPACE}"
   --create-namespace)
