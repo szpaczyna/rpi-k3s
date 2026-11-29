@@ -66,6 +66,10 @@ spec:
         {{- if and $.Values.postgres.enabled $svc.postgres }}
         {{- include "media-stack.postgresEnv" (dict "name" $name "root" $) | nindent 8 }}
         {{- end }}
+        {{- if and $.Values.logRotate (has $name (list "sonarr" "radarr" "lidarr" "readarr" "prowlarr")) }}
+        - name: {{ upper $name }}__LOG__ROTATE
+          value: "{{ $.Values.logRotate }}"
+        {{- end }}
         ports:
         - name: {{ $name }}
           containerPort: {{ $svc.service.port }}
