@@ -60,6 +60,15 @@ global:
             livenessProbe:
               repository: longhornio/livenessprobe
               #tag: v2.11.0
+networkPolicies:
+  metricsScrapeSources:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: monitoring
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: prometheus
+          app.kubernetes.io/component: server
 service:
   ui:
     type: ClusterIP
