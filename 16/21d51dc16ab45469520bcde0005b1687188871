@@ -1,0 +1,14 @@
+cluster/helm/prometheus/README.md
+  h_906bde6ad77cff 4,16,28,46
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1621d51dc16ab45469520bcde0005b1687188871",
+  "prompts": {},
+  "humans": {
+    "h_906bde6ad77cff": {
+      "author": "Michal Laszuk <shpaq@shpaq.org>"
+    }
+  }
+}
