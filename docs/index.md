@@ -32,6 +32,7 @@ layout: default
 
 - System / Infrastructure:
   - [cert-manager](https://github.com/szpaczyna/rpi-k3s/tree/main/cluster/helm/cert-manager) - Automated Let's Encrypt certificates (ACME HTTP-01 via Gateway API)
+  - [lan-cert](https://github.com/szpaczyna/rpi-k3s/tree/main/cluster/helm/lan-cert) - Let's Encrypt wildcard for *.lan.shpaq.org (lego, DNS-01 at dns.he.net)
   - [defaultbackend](https://github.com/szpaczyna/rpi-k3s/tree/main/cluster/helm/defaultbackend) - Catch-all backend for Traefik (bare-IP / unknown host)
   - [gentoo](https://github.com/szpaczyna/rpi-k3s/tree/main/cluster/helm/gentoo) - Gentoo distcc build node (cross-compiles on behalf of other hosts)
   - [metallb](https://github.com/szpaczyna/rpi-k3s/tree/main/cluster/helm/metallb) - Bare-metal load balancer (L2)

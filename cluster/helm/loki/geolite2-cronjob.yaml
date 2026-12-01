@@ -83,8 +83,8 @@ metadata:
   name: geolite2-updater
   namespace: logging
 spec:
-  # Day-of-month 14 and 28 (~every 14 days) at 03:00 UTC
-  schedule: "0 3 */14 * *"
+  # Days 1 and 15 of each month at 03:00 UTC
+  schedule: "0 3 1,15 * *"
   concurrencyPolicy: Replace
   startingDeadlineSeconds: 3600
   successfulJobsHistoryLimit: 1
