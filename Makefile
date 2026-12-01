@@ -5,9 +5,10 @@ CLUSTER_DIR := cluster/helm
 
 # Order matters for `make all`: networking/storage infra first, then
 # cert-manager + traefik (Gateway API CRDs + the websecure listener every
-# app's Certificate depends on), then everything else.
+# app's Certificate depends on), then lan-cert (the wildcard Secret
+# traefik-internal needs), then everything else.
 INFRA        := metallb longhorn
-INGRESS      := cert-manager traefik-external traefik-internal
+INGRESS      := cert-manager traefik-external lan-cert traefik-internal
 PLATFORM     := local-path-provisioner system-upgrade-controller apps-postgresql media-postgresql middlewares defaultbackend
 MONITORING   := prometheus grafana loki speedtest x509-certificate-exporter unifipoller version-checker dockerhub-exporter
 APPS         := authelia bitwarden booklore gitea gentoo homepage media-stack pihole shpaq-org whoops
