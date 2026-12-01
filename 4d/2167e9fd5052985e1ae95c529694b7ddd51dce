@@ -1,0 +1,16 @@
+cluster/helm/media-stack/Chart.yaml
+  h_906bde6ad77cff 6
+cluster/helm/media-stack/templates/transmission-deployment.yaml
+  h_906bde6ad77cff 50-58
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4d2167e9fd5052985e1ae95c529694b7ddd51dce",
+  "prompts": {},
+  "humans": {
+    "h_906bde6ad77cff": {
+      "author": "Michal Laszuk <shpaq@shpaq.org>"
+    }
+  }
+}
