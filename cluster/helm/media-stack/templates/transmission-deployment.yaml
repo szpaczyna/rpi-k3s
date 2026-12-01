@@ -47,8 +47,15 @@ spec:
         command:
         - /bin/sh
         - -c
-        - curl -o- -sL https://github.com/johman10/flood-for-transmission/releases/download/{{ .Values.transmission.flood.version }}/flood-for-transmission.tar.gz
-            | tar xzf - -C /config
+        - |
+          set -e
+          dir=/config/flood-for-transmission
+          want={{ .Values.transmission.flood.version | quote }}
+          if [ "$(cat "$dir/.version" 2>/dev/null)" = "$want" ]; then exit 0; fi
+          curl -fsSL -o /config/flood.tgz https://github.com/johman10/flood-for-transmission/releases/download/{{ .Values.transmission.flood.version }}/flood-for-transmission.tar.gz
+          tar xzf /config/flood.tgz -C /config
+          rm -f /config/flood.tgz
+          echo "$want" > "$dir/.version"
         volumeMounts:
         {{- if $.Values.configStorage.enabled }}
         - mountPath: /config
