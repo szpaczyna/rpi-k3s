@@ -33,9 +33,6 @@ kubectl image the upgrade Jobs use is derived from the same version with the
 A bare `helm install` with no version argument also uses the `k3sVersion` default
 in `values.yaml`. CI installs the chart into a kind cluster that way.
 
-`plan.channel` is set to the stable K3s channel, but it is not used. Upstream SUC
-skips channel resolution when a Plan sets `version`, and this chart sets it in both Plans.
-
 ## Job and controller settings
 
 These values are passed to the controller as the `default-controller-env` ConfigMap.
