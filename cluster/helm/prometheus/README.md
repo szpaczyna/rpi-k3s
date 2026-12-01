@@ -1,7 +1,7 @@
 # Prometheus
 
 Metrics collection for the cluster, deployed with the upstream chart
-`prometheus-community/prometheus` (`29.37.0`) from
+`prometheus-community/prometheus` (version pinned by `VERSION` in `deploy`) from
 `https://prometheus-community.github.io/helm-charts`.
 
 ## Files
@@ -13,7 +13,7 @@ Metrics collection for the cluster, deployed with the upstream chart
 
 ## Architecture
 
-- **Version pin**: `VERSION="31.0.0"` in `deploy`. Renovate tracks this pin
+- **Version pin**: `VERSION` in `deploy`. Renovate tracks this pin
   through a custom manager in `.github/renovate.json5`.
 
 ## Deployment
@@ -25,7 +25,7 @@ The script:
 1. Adds the `prometheus-community` Helm repo only if it is not configured. It
    does not run `helm repo update`.
 2. Runs `helm upgrade --install prometheus` with `values.yaml` and
-   `--version 29.37.0` into namespace `monitoring`
+   `--version "${VERSION}"` into namespace `monitoring`
 
 To change the chart version, edit `VERSION` in `deploy`, run `make helm-update`
 from the repository root, then run `./deploy`.
@@ -43,4 +43,4 @@ None. This directory contains no SOPS files.
 Check that:
 - `rollout status` reports `successfully rolled out`
 - `kube-state-metrics` and `prometheus-node-exporter` pods are `Running`
-- `helm list` shows `prometheus` at chart `prometheus-29.37.0`
+- `helm list` shows `prometheus` at the chart version set by `VERSION` in `deploy`
