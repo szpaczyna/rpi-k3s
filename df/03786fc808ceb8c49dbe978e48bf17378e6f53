@@ -1,0 +1,14 @@
+cluster/helm/longhorn/README.md
+  h_906bde6ad77cff 47-57
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "df03786fc808ceb8c49dbe978e48bf17378e6f53",
+  "prompts": {},
+  "humans": {
+    "h_906bde6ad77cff": {
+      "author": "Michal Laszuk <shpaq@shpaq.org>"
+    }
+  }
+}
