@@ -11,7 +11,6 @@ Distributed block storage for the cluster, deployed with the upstream chart
 | `deploy` | Deploy script (repo, auth Secret, helm install, node scheduling patch). Takes an optional chart version argument |
 | `auth.enc.yaml` | Longhorn UI basic-auth Secret. SOPS encrypted |
 | `decrypt` | Writes the decrypted auth Secret to `longhorn-auth.yaml` in the current directory |
-| `cleanup.sh` | Deletes Longhorn CRD instances in `longhorn-system` and waits for each to clear. Destructive |
 
 ## Architecture
 
@@ -44,6 +43,17 @@ Step 5 is idempotent. It pins the field on each run.
 
 To change the pinned version, edit `VERSION` in `deploy`, run `make helm-update`
 from the repository root, then run `./deploy`.
+
+## Uninstall
+
+Follow the upstream procedure: <https://longhorn.io/docs/1.12.0/deploy/uninstall/>.
+
+    kubectl -n longhorn-system patch -p '{"value": "true"}' --type=merge lhs deleting-confirmation-flag
+    # delete the workloads, PVCs and StorageClasses that use Longhorn volumes first
+    helm uninstall longhorn -n longhorn-system
+
+Volume data under `/k3s/storage` on each node stays until removed by hand.
+`auth.enc.yaml` is applied by `deploy`, outside Helm, and stays in the namespace.
 
 ## Secrets
 
