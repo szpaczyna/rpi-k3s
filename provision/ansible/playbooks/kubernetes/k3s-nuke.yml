@@ -1,13 +1,33 @@
 ---
+# Removes k3s from every host in k3s_cluster, or from a subset with --limit.
+# The play lists the targets and asks for "nuke-<N>", N being the number of
+# targeted hosts. Non-interactive runs pass the same word:
+#
+#   ansible-playbook playbooks/kubernetes/k3s-nuke.yml -e k3s_nuke_confirm=nuke-4
 - name: Uninstall k3s cluster
   hosts: k3s_cluster
   become: true
   gather_facts: true
   any_errors_fatal: true
+  vars:
+    k3s_nuke_expected: "nuke-{{ ansible_play_hosts_all | length }}"
   pre_tasks:
-    - name: Pausing for 5 seconds...
+    - name: Confirm the uninstall
       ansible.builtin.pause:
-        seconds: 5
+        prompt: >-
+          This wipes k3s on {{ ansible_play_hosts_all | join(', ') }}
+          ({{ ansible_play_hosts_all | length }} hosts).
+          Type {{ k3s_nuke_expected }} to continue
+      register: k3s_nuke_confirm_input
+      run_once: true
+      when: k3s_nuke_confirm is not defined
+    - name: Check the confirmation
+      ansible.builtin.assert:
+        that: >-
+          (k3s_nuke_confirm | default(k3s_nuke_confirm_input.user_input | default(''))) == k3s_nuke_expected
+        fail_msg: Confirmation did not match {{ k3s_nuke_expected }}, nothing was changed.
+        quiet: true
+      run_once: true
   tasks:
     - name: Load k3s role defaults
       ansible.builtin.include_vars: "{{ playbook_dir }}/../../roles/k3s/defaults/main.yml"

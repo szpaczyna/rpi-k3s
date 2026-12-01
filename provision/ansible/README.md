@@ -488,7 +488,7 @@ exists.
 | `playbooks/apt.yaml` | `k3s_cluster` | `apt_upgrade` (opt-in, see above) |
 | `playbooks/kubernetes/k3s-install.yml` | `k3s_cluster` | `k3s` |
 | `playbooks/kubernetes/k3s-remove-worker.yml` | one `k3s_worker` (`--limit`) | — (drains and uninstalls one agent) |
-| `playbooks/kubernetes/k3s-nuke.yml` | `k3s_cluster` | — (runs `k3s-killall.sh`/`k3s-uninstall.sh` directly) |
+| `playbooks/kubernetes/k3s-nuke.yml` | `k3s_cluster` (typed confirmation) | — (runs `k3s-killall.sh`/`k3s-uninstall.sh` directly) |
 
 `k3s-install.yml` also fetches `/etc/rancher/k3s/k3s.yaml` from the master,
 rewrites `cluster.name`/`context.name`/`current-context` from `default` to
@@ -507,6 +507,14 @@ skipped, because `fetch` does not run in check mode.
 `*-uninstall.sh` scripts, then removes leftover CNI files under
 `/etc/cni/net.d` and `{{ k3s_data_dir }}/{server,agent,data}`). It keeps
 `{{ k3s_data_dir }}/storage`, which holds the Longhorn volumes.
+
+The playbook lists the targeted hosts and asks for `nuke-<N>`, where `<N>` is
+the number of targeted hosts, so a `--limit` or a changed inventory changes the
+word to type. Pass `-e k3s_nuke_confirm=nuke-<N>` to skip the prompt.
+
+```bash
+ansible-playbook playbooks/kubernetes/k3s-nuke.yml --limit rpi-k3s-worker-02
+```
 
 ### Adding a worker
 
