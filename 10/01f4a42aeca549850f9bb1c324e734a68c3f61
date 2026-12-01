@@ -1,0 +1,16 @@
+Makefile
+  h_906bde6ad77cff 8-9,11
+docs/index.md
+  h_906bde6ad77cff 35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1001f4a42aeca549850f9bb1c324e734a68c3f61",
+  "prompts": {},
+  "humans": {
+    "h_906bde6ad77cff": {
+      "author": "Michal Laszuk <shpaq@shpaq.org>"
+    }
+  }
+}
