@@ -12,7 +12,6 @@ plan:
   # Rolling one node at a time: the cluster stays available with two workers
   # taking an upgrade.
   concurrency: 1
-  channel: https://update.k3s.io/v1-release/channels/stable
   server:
     enabled: true
   agent:

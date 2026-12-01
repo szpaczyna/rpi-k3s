@@ -9,7 +9,6 @@ metadata:
     k3s-upgrade: server
 spec:
   concurrency: 1
-  channel: {{ .Values.plan.channel }}
   cordon: true
   nodeSelector:
     matchExpressions:
@@ -33,7 +32,6 @@ metadata:
     k3s-upgrade: agent
 spec:
   concurrency: {{ .Values.plan.concurrency }}
-  channel: {{ .Values.plan.channel }}
   cordon: true
   nodeSelector:
     matchExpressions:
