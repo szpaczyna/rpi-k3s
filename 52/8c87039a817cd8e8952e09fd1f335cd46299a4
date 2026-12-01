@@ -1,0 +1,16 @@
+provision/ansible/README.md
+  h_906bde6ad77cff 491,511-518
+provision/ansible/playbooks/kubernetes/k3s-nuke.yml
+  h_906bde6ad77cff 2-6,12-13,15,17-30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "528c87039a817cd8e8952e09fd1f335cd46299a4",
+  "prompts": {},
+  "humans": {
+    "h_906bde6ad77cff": {
+      "author": "Michal Laszuk <shpaq@shpaq.org>"
+    }
+  }
+}
