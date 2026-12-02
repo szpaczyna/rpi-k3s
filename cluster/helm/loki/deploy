@@ -6,7 +6,7 @@ RELEASE_NAME="loki"
 CHART="grafana/loki"
 
 LOKI_VERSION="7.7.0"
-FLUENT_BIT_VERSION="0.58.3"
+FLUENT_BIT_VERSION="0.59.0"
 
 REPO_NAME="grafana"
 REPO_URL="https://grafana.github.io/helm-charts"
