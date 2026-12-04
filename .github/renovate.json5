@@ -109,7 +109,21 @@
       registryUrlTemplate: "https://charts.enix.io",
       datasourceTemplate: "helm",
     },
+    {
+      customType: "regex",
+      description: "media-stack images map: the keys are app names, so the helm-values manager (parent key must end in 'image') skips them",
+      managerFilePatterns: ["/^cluster/helm/media-stack/values\\.yaml$/"],
+      matchStringsStrategy: "recursive",
+      matchStrings: [
+        "\\nimages:\\n(?:[ \\t]+.*\\n|\\n)+",
+        "repository: \"?(?<depName>[^\"\\s]+)\"?\\n(?:\\s*#.*\\n)*\\s*tag: \"?(?<currentValue>[^\"\\s]+)\"?",
+      ],
+      datasourceTemplate: "docker",
+    },
   ],
+  "helm-values": {
+    managerFilePatterns: ["/(^|/)values(-public)?\\.ya?ml$/"],
+  },
   ignorePaths: [
     "**/*.enc",
     "**/*.enc.*",
@@ -158,6 +172,20 @@
       matchDatasources: ["ansible", "pep621", "pypi"],
       matchPackageNames: ["community.docker", "kubernetes.core", "docker"],
       enabled: false,
+    },
+    {
+      description: "linuxserver tags also come as date-based (transmission 2021.11.18), legacy (lidarr 8.1.2135) and two-part (sonarr 5.14) versions; only x.y.z releases are real",
+      matchDatasources: ["docker"],
+      matchPackageNames: [
+        "lscr.io/linuxserver/radarr",
+        "lscr.io/linuxserver/sonarr",
+        "lscr.io/linuxserver/lidarr",
+        "lscr.io/linuxserver/prowlarr",
+        "lscr.io/linuxserver/bazarr",
+        "lscr.io/linuxserver/transmission",
+      ],
+      versioning: "regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)$",
+      allowedVersions: "!/^(20\\d\\d\\.|8\\.1\\.2135$)/",
     },
   ],
 }
