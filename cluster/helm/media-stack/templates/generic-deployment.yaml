@@ -76,6 +76,10 @@ spec:
           value: "{{ . }}"
         {{- end }}
         {{- end }}
+        {{- if and (hasKey $.Values "analyticsEnabled") (has $name (list "sonarr" "radarr" "lidarr" "prowlarr")) }}
+        - name: {{ upper $name }}__LOG__ANALYTICSENABLED
+          value: {{ $.Values.analyticsEnabled | quote }}
+        {{- end }}
         ports:
         - name: {{ $name }}
           containerPort: {{ $svc.service.port }}

@@ -188,6 +188,8 @@ transmission:
 logLevel: info
 # Rotated files the Servarr apps keep per log file (app default 50, about 1MB each).
 logRotate: 5
+# Sentry error reporting to sentry.servarr.com (app default true; readarr has none).
+analyticsEnabled: false
 
 # media-postgresql; an app switches with media.<app>.postgres: true.
 postgres:
