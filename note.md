@@ -1,6 +1,10 @@
 - grafana exclude regex
 /^(?!.*/run.*$).*$/
 
+- tags regex
+
+^v[0-9]+\.[0-9]+\.[0-9]+$
+
 - Get username:password from docker configuration. You could inject these some other way instead if you wanted.
 
 ```sh
