@@ -6,7 +6,7 @@ replicaCount: 1
 image:
   repository: szpaczyn/whoops
   pullPolicy: Always
-  tag: v1.3.4
+  tag: v1.3.7
 
 service:
   type: ClusterIP
