@@ -36,7 +36,7 @@ Dashboards for the cluster, deployed with the chart `grafana-community/grafana`
   login form stays enabled, so the local `admin` account still works when
   Authelia is down.
 - **Backups**: CronJob `grafana-backup-tool` runs
-  `szpaczyn/grafana-backup-tool:1.4.2` as UID 1337. The init container
+  `szpaczyn/grafana-backup-tool:1.4.3` as UID 1337. The init container
   `fix-permissions` runs before it and fails the job when
   `/data/nfs/grafana-backups/.backup-target` is missing (see
   [`cluster/backup`](../../backup/README.md#nfs-marker)).
