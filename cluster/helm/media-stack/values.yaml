@@ -238,7 +238,7 @@ images:
   radarr:
     repository: "lscr.io/linuxserver/radarr"
     # tag: "5.28.0"
-    tag: "6.4.4"
+    tag: "7.0.3"
   sonarr:
     repository: "lscr.io/linuxserver/sonarr"
     tag: "4.0.20"
