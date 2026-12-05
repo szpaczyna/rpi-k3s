@@ -48,8 +48,8 @@ when its namespace leaves the list.
   `externalTrafficPolicy: Local`, which keeps the client IP. Pods reaching the
   route through the LoadBalancer IP arrive from `10.42.0.0/16` and get a 403.
 
-Examples of current consumers: `shpaq-org` uses `security-chain-nogeo`, `whoops`,
-`gitea` and `bitwarden` use `security-chain`, `pihole` and `grafana` use
+Examples of current consumers: `shpaq-org` uses `security-chain-nogeo`, `gitea` and
+`bitwarden` use `security-chain`, `pihole`, `grafana` and `whoops` use
 `security-chain-internal`, the LAN web UIs add `authelia`, and Loki and the
 traefik-external dashboard use `lan-only`.
 

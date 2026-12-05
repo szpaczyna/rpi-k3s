@@ -3,7 +3,7 @@ apiVersion: v2
 name: homepage
 description: Homepage dashboard for the cluster services, served at homepage.lan.shpaq.org
 type: application
-version: 0.2.2
+version: 0.2.3
 appVersion: "2.9.1"
 sources:
   - https://github.com/gethomepage/homepage
