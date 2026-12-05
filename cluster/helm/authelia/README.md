@@ -15,12 +15,11 @@ the upstream chart `authelia/authelia` (0.11.22, image pinned to 4.39.28) from
 
 ## Who this protects
 
-- WAN: `whoops.shpaq.org`.
 - LAN: the web UIs under `*.lan.shpaq.org` (media stack, homepage, Pi-hole,
-  Prometheus, Longhorn and both Traefik dashboards).
+  Whoops, Prometheus, Longhorn and both Traefik dashboards).
 
 The session cookie is issued for `shpaq.org`, so one login at `auth.shpaq.org`
-covers both groups. Grafana has no forwardAuth and is due to log in through
+covers all of them. Grafana has no forwardAuth and is due to log in through
 Authelia OIDC. Loki has no forwardAuth because the host log shippers cannot
 log in; the `lan-only` Middleware limits its route to `10.0.0.0/24`.
 
@@ -44,7 +43,7 @@ log in; the `lan-only` Middleware limits its route to `10.0.0.0/24`.
   ```
 - **2FA**: TOTP (issuer `shpaq.org`) + WebAuthn (passkeys enabled).
 - **Access control** (`default_policy: deny`): `auth.shpaq.org` bypasses.
-  `*.lan.shpaq.org` and `whoops.shpaq.org` need one_factor from the `lan`
+  `*.lan.shpaq.org` needs one_factor from the `lan`
   network (`10.0.0.0/24`, under `definitions.network`) and two_factor from
   anywhere else. The earlier bypass from `10.0.0.0/8` also matched the pod
   CIDR `10.42.0.0/16`, so any pod could reach a protected app without a login.
@@ -164,4 +163,4 @@ Check that:
 - initContainer copied `users_database.yml` to PVC
 - container is `Ready` (probes `/api/health`)
 - HTTPRoute for `auth.shpaq.org` is attached to `traefik-gateway`
-- an unauthenticated request to `whoops.shpaq.org` redirects to the portal
+- an unauthenticated request to `whoops.lan.shpaq.org` redirects to the portal

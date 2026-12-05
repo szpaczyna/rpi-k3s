@@ -48,10 +48,10 @@ auth:
 
 httpRoute:
   enabled: true
-  host: whoops.shpaq.org
+  host: whoops.lan.shpaq.org
   parentRefs:
-    - name: traefik-gateway
-      namespace: kube-system
+    - name: traefik-internal-gateway
+      namespace: traefik
       kind: Gateway
       sectionName: websecure
 

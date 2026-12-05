@@ -175,6 +175,11 @@ config:
             namespace: longhorn-system
             app: longhorn
             podSelector: app=longhorn-ui
+        - Whoops:
+            icon: mdi-heart-pulse
+            href: https://whoops.lan.shpaq.org
+            namespace: apps
+            app: whoops
 
     - Dev:
         - GitHub:

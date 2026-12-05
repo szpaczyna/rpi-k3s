@@ -137,7 +137,7 @@ kubectl create namespace <namespace> --dry-run=client -o yaml | kubectl apply -f
 
 Own charts: add a `certificate.yaml` template rendering a `Certificate`
 into `traefik`, derived from the app's hostname (see any existing chart,
-e.g. `cluster/helm/whoops/templates/certificate.yaml`). Upstream charts:
+e.g. `cluster/helm/bitwarden/templates/certificate.yaml`). Upstream charts:
 add the same manifest via their `extraObjects` value (see
 `grafana`/`authelia` `values*.yaml`). The secret must live in `traefik`
 (see [Gateway listeners](#gateway-listeners)):
