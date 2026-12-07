@@ -125,6 +125,7 @@ sops group_vars/all/sshd.enc.sops.yml
 | `k3s` | `k3s_cluster` | Installs k3s via the upstream `install.sh` script pinned to the k3s release tag (server on `k3s_master`, agent on `k3s_worker`), and renders `/etc/rancher/k3s/registries.yaml` from the SOPS secret above. |
 | `pihole` | `pihole` | Manages only the Pi-hole v6 config *deviations* from default (via `pihole-FTL --config`), plus adlists in `gravity.db`. |
 | `gentoo_portage` | `gentoo` | Portage config for Gentoo hosts: `make.conf`, `package.use`, `package.accept_keywords/old`, `package.mask`. |
+| `gentoo_wifi` | `gentoo` | `/etc/modprobe.d/brcmfmac.conf` with `feature_disable=0x82000`: without it the Pi 3B+ firmware never finishes the WPA2 handshake and `wlan0` stays inactive. Takes effect after a reboot or a `brcmfmac` reload. |
 | `dotfiles` | `k3s_cluster`, `pihole`, `gentoo` | Shared shell/editor setup: zsh (zshrc + plugins), tmux, fastfetch, neovim. |
 | `sshd` | `k3s_cluster`, `pihole`, `gentoo`, `standalone` | One managed `/etc/ssh/sshd_config` for both distros (publickey-only, root password from the LAN), plus fail2ban jails on the internet-facing host. |
 | `fail2ban_exporter` | `pihole` | fail2ban Prometheus exporter as a systemd service, scraped by the `fail2ban` job in the Prometheus chart. |
