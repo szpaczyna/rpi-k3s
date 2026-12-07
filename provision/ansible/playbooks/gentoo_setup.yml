@@ -10,6 +10,12 @@
       ansible.builtin.include_role:
         name: gentoo_portage
       tags: ['gentoo_portage']
+    - name: WiFi
+      ansible.builtin.include_role:
+        name: gentoo_wifi
+        apply:
+          tags: ['gentoo_wifi']
+      tags: ['gentoo_wifi']
     - name: SSH
       ansible.builtin.include_role:
         name: sshd

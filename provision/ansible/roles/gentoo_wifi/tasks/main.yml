@@ -1,0 +1,16 @@
+---
+- name: Create modprobe.d directory
+  ansible.builtin.file:
+    path: /etc/modprobe.d
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Brcmfmac module options
+  ansible.builtin.copy:
+    src: brcmfmac.conf
+    dest: /etc/modprobe.d/brcmfmac.conf
+    owner: root
+    group: root
+    mode: "0644"
