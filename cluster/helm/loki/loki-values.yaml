@@ -6,6 +6,7 @@ loki:
     replication_factor: 1
   limits_config:
     retention_period: 30d
+    max_query_series: 2000
   compactor:
     working_directory: /var/loki/compactor
     compaction_interval: 10m
