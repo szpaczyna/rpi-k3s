@@ -1,0 +1,14 @@
+cluster/helm/whoops/values-public.yaml
+  h_906bde6ad77cff 9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "46996703e0e2fb4b35fa8a28b652ac99ecd07729",
+  "prompts": {},
+  "humans": {
+    "h_906bde6ad77cff": {
+      "author": "Michal Laszuk <shpaq@shpaq.org>"
+    }
+  }
+}
