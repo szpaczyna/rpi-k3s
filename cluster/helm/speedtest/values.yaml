@@ -8,7 +8,7 @@
 
 image:
   repository: szpaczyn/speedtest-exporter
-  tag: "v2.2.1"
+  tag: "v2.2.2"
   pullPolicy: IfNotPresent
 
 port: 9469
