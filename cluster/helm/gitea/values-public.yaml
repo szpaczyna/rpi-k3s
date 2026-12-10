@@ -184,7 +184,7 @@ initPreScript: ""
 #   chmod 400 /data/git/.postgresql/postgresql.key
 
 redis:
-  image: redis:8.12.1
+  image: redis:8.12.2
   resources:
     limits:
       memory: 64Mi
