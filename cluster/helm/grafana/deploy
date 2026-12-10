@@ -5,7 +5,7 @@ NAMESPACE="monitoring"
 RELEASE_NAME="grafana"
 CHART="grafana-community/grafana"
 
-VERSION="14.8.0"
+VERSION="14.9.0"
 REPO_NAME="grafana-community"
 REPO_URL="https://grafana-community.github.io/helm-charts"
 
