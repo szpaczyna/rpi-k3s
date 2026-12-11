@@ -5,7 +5,7 @@ NAMESPACE="traefik"
 RELEASE_NAME="traefik-external"
 CHART="traefik/traefik"
 
-VERSION="43.1.0"
+VERSION="43.2.0"
 REPO_NAME="traefik"
 REPO_URL="https://traefik.github.io/charts"
 
