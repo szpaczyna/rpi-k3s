@@ -6,7 +6,7 @@ image:
 # k3s version the plans converge the nodes to. ./deploy takes it as an optional
 # first argument and otherwise uses this value, which is also what a bare
 # `helm install` (CI) uses.
-k3sVersion: "v1.37.1+k3s1"
+k3sVersion: "v1.37.3+k3s1"
 
 plan:
   # Rolling one node at a time: the cluster stays available with two workers

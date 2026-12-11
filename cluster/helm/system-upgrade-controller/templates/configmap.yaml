@@ -1,7 +1,7 @@
 {{- /*
 kubectl image tag tracks the k3s version passed to ./deploy, so the upgrade
 Job never runs a kubectl older than the cluster it upgrades. v1.37.1+k3s1
-becomes rancher/kubectl:v1.37.1.
+becomes alpine/kubectl:1.37.1.
 */ -}}
 {{- $kubectlImage := .Values.configEnv.SYSTEM_UPGRADE_JOB_KUBECTL_IMAGE -}}
 {{- if not $kubectlImage -}}
@@ -12,7 +12,7 @@ becomes rancher/kubectl:v1.37.1.
 {{- if contains "-" $version -}}
 {{- $version = (splitList "-" $version) | first -}}
 {{- end -}}
-{{- $kubectlImage = printf "rancher/kubectl:v%s" $version -}}
+{{- $kubectlImage = printf "alpine/kubectl:%s" $version -}}
 {{- end -}}
 apiVersion: v1
 kind: ConfigMap
