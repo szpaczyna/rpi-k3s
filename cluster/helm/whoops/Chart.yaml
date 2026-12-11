@@ -4,4 +4,4 @@ name: whoops
 description: A Helm chart for Whoops
 type: application
 version: 0.2.12
-appVersion: "1.4.1"
+appVersion: "1.4.2"
