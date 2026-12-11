@@ -3,8 +3,6 @@
   // Runs as the Mend Renovate GitHub App; commits go through the GitHub API, so they are signed.
   platformCommit: "enabled",
   timezone: "Europe/Warsaw",
-  // The CronJob ran on Thursdays at 23:00. The app runs every 4 hours, so a 1-hour window could be skipped entirely.
-  schedule: ["* * * * 4"],
   prHourlyLimit: 0,
   prConcurrentLimit: 0,
   branchConcurrentLimit: 0,
