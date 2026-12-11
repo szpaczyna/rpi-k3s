@@ -1,4 +1,78 @@
 # Changelog
+## [1.1.0](https://github.com/szpaczyna/rpi-k3s/compare/v1.0.0...v1.1.0) (2026-12-11)
+
+
+### Features
+
+* **whoops:** serve whoops on the internal gateway only ([#431](https://github.com/szpaczyna/rpi-k3s/issues/431)) ([fdb8816](https://github.com/szpaczyna/rpi-k3s/commit/fdb88168cbc6e409f8345be22c24feb12aacef28))
+
+
+### Bug Fixes
+
+* **ansible:** disable brcmfmac firmware supplicant on gentoo hosts ([#432](https://github.com/szpaczyna/rpi-k3s/issues/432)) ([7bb12fe](https://github.com/szpaczyna/rpi-k3s/commit/7bb12fed88407ab99c7e589e618957f6cdc5a198))
+* **ansible:** require typed confirmation in k3s-nuke ([#404](https://github.com/szpaczyna/rpi-k3s/issues/404)) ([f790585](https://github.com/szpaczyna/rpi-k3s/commit/f790585231f0554a84f4ea2292ceef117b349e9b))
+* bump max_query_series in loki config ([6b6d12e](https://github.com/szpaczyna/rpi-k3s/commit/6b6d12e8ca1bab4bbff34efb7044017fa42f630d))
+* deploy lan-cert in make all, fix GeoLite2 schedule, drop legacy Longhorn cleanup ([#403](https://github.com/szpaczyna/rpi-k3s/issues/403)) ([be3bbd6](https://github.com/szpaczyna/rpi-k3s/commit/be3bbd60bdbea0b5a4328a4f5198c44d964ba448))
+* **longhorn:** let Prometheus scrape longhorn-manager metrics ([#401](https://github.com/szpaczyna/rpi-k3s/issues/401)) ([c7559ba](https://github.com/szpaczyna/rpi-k3s/commit/c7559baf966a49aec7734e8efe8defd68cdc3afa))
+* **longhorn:** run two replicas of csi-attacher and csi-provisioner ([#456](https://github.com/szpaczyna/rpi-k3s/issues/456)) ([dafded1](https://github.com/szpaczyna/rpi-k3s/commit/dafded1ca7f8266690f65d88f265aeca9a46cae3))
+* **media-stack:** skip the flood download when the pinned version is installed ([#405](https://github.com/szpaczyna/rpi-k3s/issues/405)) ([235a6a1](https://github.com/szpaczyna/rpi-k3s/commit/235a6a1e247a2a04cc100a707d05e07534889809))
+* **renovate:** open update PRs immediately instead of weekly ([#445](https://github.com/szpaczyna/rpi-k3s/issues/445)) ([a7fd7be](https://github.com/szpaczyna/rpi-k3s/commit/a7fd7beaee319b9c4aefb3b574e46f6f0b1550b4))
+* **system-upgrade-controller:** allow upgrade jobs 60 minutes before the deadline ([#457](https://github.com/szpaczyna/rpi-k3s/issues/457)) ([bab588a](https://github.com/szpaczyna/rpi-k3s/commit/bab588a4c26e9f09da8b3c9984dc568900f88ad2))
+* **system-upgrade-controller:** use alpine/kubectl for upgrade jobs ([#444](https://github.com/szpaczyna/rpi-k3s/issues/444)) ([d95b072](https://github.com/szpaczyna/rpi-k3s/commit/d95b0726f5d385526e28325ffb96816486583b91))
+* **whoops:** admit only the internal gateway and run as non-root ([#453](https://github.com/szpaczyna/rpi-k3s/issues/453)) ([31235f2](https://github.com/szpaczyna/rpi-k3s/commit/31235f29264858dbc22e54fa351e7cc1af2b2b9f))
+
+
+### Miscellaneous
+
+* **deps:** update dependency ansible-core to v2.22.1 [patch] ([#407](https://github.com/szpaczyna/rpi-k3s/issues/407)) ([1c5a16e](https://github.com/szpaczyna/rpi-k3s/commit/1c5a16e0555a42c74001cb8439ebb385034c165a))
+* **deps:** update dependency community.general to v14.1.0 [minor] ([#411](https://github.com/szpaczyna/rpi-k3s/issues/411)) ([a9205ee](https://github.com/szpaczyna/rpi-k3s/commit/a9205ee9c4c8ab39a7ccc7d3f6ce2e613f267e29))
+* **deps:** update dependency helm to v4.3.3 [patch] ([#433](https://github.com/szpaczyna/rpi-k3s/issues/433)) ([b883be6](https://github.com/szpaczyna/rpi-k3s/commit/b883be6766fc1873c73ac0e288854c8862f737a8))
+* **deps:** update ghcr.io/gethomepage/homepage docker tag to v2.10.0 [minor] ([#447](https://github.com/szpaczyna/rpi-k3s/issues/447)) ([72bd6c1](https://github.com/szpaczyna/rpi-k3s/commit/72bd6c1555d93ecf52f0034e8df9cbc0088f9ee3))
+* **deps:** update ghcr.io/promhippie/dockerhub-exporter docker tag to v2.20.1 [patch] ([#408](https://github.com/szpaczyna/rpi-k3s/issues/408)) ([b08c98c](https://github.com/szpaczyna/rpi-k3s/commit/b08c98cbb5213979847c10d9e7f526a8f1f6a48f))
+* **deps:** update ghcr.io/promhippie/dockerhub-exporter docker tag to v2.21.0 [minor] ([#439](https://github.com/szpaczyna/rpi-k3s/issues/439)) ([5cd46d4](https://github.com/szpaczyna/rpi-k3s/commit/5cd46d4807fbd29c0698b1267babb22e62288744))
+* **deps:** update gitea/gitea docker tag to v28.4.0 [minor] ([#428](https://github.com/szpaczyna/rpi-k3s/issues/428)) ([72df3a8](https://github.com/szpaczyna/rpi-k3s/commit/72df3a8a3ed12f28e6aae883554320a30a965615))
+* **deps:** update goacme/lego docker tag to v5.10.1 [minor] ([#448](https://github.com/szpaczyna/rpi-k3s/issues/448)) ([267174c](https://github.com/szpaczyna/rpi-k3s/commit/267174c073fc56a797a061f215b8658c2e92f28f))
+* **deps:** update goacme/lego docker tag to v5.9.0 [minor] ([#409](https://github.com/szpaczyna/rpi-k3s/issues/409)) ([804c34f](https://github.com/szpaczyna/rpi-k3s/commit/804c34f785d26306c68b5127e06a688912e0c602))
+* **deps:** update googleapis/release-please-action action to v5.0.2 [patch] ([#434](https://github.com/szpaczyna/rpi-k3s/issues/434)) ([b526f57](https://github.com/szpaczyna/rpi-k3s/commit/b526f57d6b876344631acf21a9869ae9195544a9))
+* **deps:** update grafana/grafana docker tag to v13.4.0 [minor] ([#440](https://github.com/szpaczyna/rpi-k3s/issues/440)) ([f8635b4](https://github.com/szpaczyna/rpi-k3s/commit/f8635b459a7125c25364489e361caf3b9c890d06))
+* **deps:** update helm release fluent-bit to v0.59.0 [minor] ([#412](https://github.com/szpaczyna/rpi-k3s/issues/412)) ([47007b9](https://github.com/szpaczyna/rpi-k3s/commit/47007b961f9dd67c4629cb9a9d21d34318d907ca))
+* **deps:** update helm release grafana to v14.7.1 [minor] ([#413](https://github.com/szpaczyna/rpi-k3s/issues/413)) ([2ffbe9f](https://github.com/szpaczyna/rpi-k3s/commit/2ffbe9f057d4f8d84b26ba68d14eae4821f1470d))
+* **deps:** update helm release grafana to v14.8.0 [minor] ([#441](https://github.com/szpaczyna/rpi-k3s/issues/441)) ([aea0d8d](https://github.com/szpaczyna/rpi-k3s/commit/aea0d8d30610f2c32cb321c4b5e32cbef0a5cc02))
+* **deps:** update helm release grafana to v14.9.0 [minor] ([#442](https://github.com/szpaczyna/rpi-k3s/issues/442)) ([547624b](https://github.com/szpaczyna/rpi-k3s/commit/547624b9a9212a6d4c7c546f7d7e4ca1c219902e))
+* **deps:** update helm release grafana to v15 [major] ([#452](https://github.com/szpaczyna/rpi-k3s/issues/452)) ([2e2425f](https://github.com/szpaczyna/rpi-k3s/commit/2e2425f11dfca09e126298ea06770339701e3436))
+* **deps:** update helm release longhorn to v1.13.0 [minor] ([#236](https://github.com/szpaczyna/rpi-k3s/issues/236)) ([4cac926](https://github.com/szpaczyna/rpi-k3s/commit/4cac9261ed419a4f16111adfe15eca0969c9be94))
+* **deps:** update helm release prometheus to v31.0.2 [patch] ([#410](https://github.com/szpaczyna/rpi-k3s/issues/410)) ([0604e48](https://github.com/szpaczyna/rpi-k3s/commit/0604e48417dc116578985402dd73a090a7629825))
+* **deps:** update helm release prometheus to v31.1.0 [minor] ([#443](https://github.com/szpaczyna/rpi-k3s/issues/443)) ([a25711d](https://github.com/szpaczyna/rpi-k3s/commit/a25711d21c1fa673517ad2838fab7184dcd4fd09))
+* **deps:** update helm release prometheus to v31.2.0 [minor] ([#449](https://github.com/szpaczyna/rpi-k3s/issues/449)) ([1af2be3](https://github.com/szpaczyna/rpi-k3s/commit/1af2be338d7cd5d62e1a8b8721f32f92992894c1))
+* **deps:** update helm release traefik to v43.1.0 [minor] ([#429](https://github.com/szpaczyna/rpi-k3s/issues/429)) ([f288027](https://github.com/szpaczyna/rpi-k3s/commit/f288027123393047ea5b536cb2d86ce6c1822c8b))
+* **deps:** update helm release traefik to v43.2.0 [minor] ([#450](https://github.com/szpaczyna/rpi-k3s/issues/450)) ([8f4efff](https://github.com/szpaczyna/rpi-k3s/commit/8f4efff7d1401bc74432de26e2fce03d0c0c7841))
+* **deps:** update helm release x509-certificate-exporter to v4.2.5 [patch] ([#435](https://github.com/szpaczyna/rpi-k3s/issues/435)) ([244006d](https://github.com/szpaczyna/rpi-k3s/commit/244006d949d93c4b7517552346cdae49a21e2c68))
+* **deps:** update helm release x509-certificate-exporter to v4.2.6 [patch] ([#446](https://github.com/szpaczyna/rpi-k3s/issues/446)) ([a5436d1](https://github.com/szpaczyna/rpi-k3s/commit/a5436d18a4559865a4763303376ec8e9ce023101))
+* **deps:** update nginx docker tag to v1.31.11 [patch] ([#436](https://github.com/szpaczyna/rpi-k3s/issues/436)) ([3dab484](https://github.com/szpaczyna/rpi-k3s/commit/3dab484255a7c2e1160490c269c64cae0cb9c2d3))
+* **deps:** update python docker tag to v3.15 [minor] ([#414](https://github.com/szpaczyna/rpi-k3s/issues/414)) ([150a1e8](https://github.com/szpaczyna/rpi-k3s/commit/150a1e81db3b1f5ed1de1148e359a63666719d93))
+* **deps:** update python docker tag to v3.15.3 [patch] ([#437](https://github.com/szpaczyna/rpi-k3s/issues/437)) ([0f05d61](https://github.com/szpaczyna/rpi-k3s/commit/0f05d6176c8977df4fd47646bdd26110641030ca))
+* **deps:** update quay.io/prometheus/prometheus docker tag to v3.17.0 [minor] ([#451](https://github.com/szpaczyna/rpi-k3s/issues/451)) ([17e0b58](https://github.com/szpaczyna/rpi-k3s/commit/17e0b58310e6fc0cd8d24a8c7bc0408c205f1fb9))
+* **deps:** update rancher/local-path-provisioner docker tag to v0.0.38 [patch] ([#415](https://github.com/szpaczyna/rpi-k3s/issues/415)) ([73c54b0](https://github.com/szpaczyna/rpi-k3s/commit/73c54b02108835e3e64324e29f03d61f72b84cc0))
+* **deps:** update redis docker tag to v8.12.1 [minor] ([#430](https://github.com/szpaczyna/rpi-k3s/issues/430)) ([1fbbfd7](https://github.com/szpaczyna/rpi-k3s/commit/1fbbfd714cfc042c2e17750855ffee6bd7e8b1bf))
+* **deps:** update redis docker tag to v8.12.2 [patch] ([#438](https://github.com/szpaczyna/rpi-k3s/issues/438)) ([4a6a622](https://github.com/szpaczyna/rpi-k3s/commit/4a6a6226ea58462afc049105c800fa187fa14ca0))
+* **deps:** update speedtest exporter docker tag to v.2.2.2 ([7056def](https://github.com/szpaczyna/rpi-k3s/commit/7056def02f70d79b52ea1b15487b885075cc8eac))
+* **deps:** update szpaczyn/transmission-exporter docker tag to v1.0.3 [patch] ([#426](https://github.com/szpaczyna/rpi-k3s/issues/426)) ([c1f41a5](https://github.com/szpaczyna/rpi-k3s/commit/c1f41a569b13c81fd9d632edbf42796d9d0b5e3f))
+* **deps:** update vaultwarden/server docker tag to v1.37.5 [patch] ([#427](https://github.com/szpaczyna/rpi-k3s/issues/427)) ([ea1a1ba](https://github.com/szpaczyna/rpi-k3s/commit/ea1a1babeefe78ec988656506b2c47e9a47cd0d0))
+* **deps:** update whoops docker tag to 1.3.8 ([4699670](https://github.com/szpaczyna/rpi-k3s/commit/46996703e0e2fb4b35fa8a28b652ac99ecd07729))
+* **deps:** updated grafana-backup-tool to 1.4.3 ([#417](https://github.com/szpaczyna/rpi-k3s/issues/417)) ([f69f322](https://github.com/szpaczyna/rpi-k3s/commit/f69f322e66356d81f3b3a319e1497945abe33dcb))
+* **docs:** added small note ([3c9b788](https://github.com/szpaczyna/rpi-k3s/commit/3c9b788dee2bcdcdb8919efcb8ce923b81424d50))
+* **homepage:** bump to v2.9.1 ([#420](https://github.com/szpaczyna/rpi-k3s/issues/420)) ([95a9709](https://github.com/szpaczyna/rpi-k3s/commit/95a9709e2a5983395e23f66970633ab988a3f5e4))
+* **media-stack:** bump lidarr to 3.1.6 ([#418](https://github.com/szpaczyna/rpi-k3s/issues/418)) ([5be6c20](https://github.com/szpaczyna/rpi-k3s/commit/5be6c2031a9460a09d4f0a2860a7c925da686b56))
+* **media-stack:** bump prowlarr to 3.1.0 ([#422](https://github.com/szpaczyna/rpi-k3s/issues/422)) ([21b18b8](https://github.com/szpaczyna/rpi-k3s/commit/21b18b8f104ba60a9df99d40deca78bd25e9b656))
+* **media-stack:** bump radarr to 7.0.3 ([#421](https://github.com/szpaczyna/rpi-k3s/issues/421)) ([361e6da](https://github.com/szpaczyna/rpi-k3s/commit/361e6da4c4d9b6052d452a47cad8b391c6857ae4))
+* **media-stack:** bump transmission to 4.1.4 ([#419](https://github.com/szpaczyna/rpi-k3s/issues/419)) ([07824d0](https://github.com/szpaczyna/rpi-k3s/commit/07824d0073f9de108d93f68c7c2a72410d9c623b))
+* **media-stack:** disable Sentry analytics in the *arr apps ([#425](https://github.com/szpaczyna/rpi-k3s/issues/425)) ([6b7ea02](https://github.com/szpaczyna/rpi-k3s/commit/6b7ea02c824ce0b1a037ba189a9892468fe7092f))
+* **renovate:** scan values-public.yaml and the media-stack images map ([#423](https://github.com/szpaczyna/rpi-k3s/issues/423)) ([67d705d](https://github.com/szpaczyna/rpi-k3s/commit/67d705dea94bfdccbf70e915c18aa444c77e681f))
+* **system-upgrade-controller:** drop the unused plan channel ([#406](https://github.com/szpaczyna/rpi-k3s/issues/406)) ([7809b2b](https://github.com/szpaczyna/rpi-k3s/commit/7809b2b5c68767db9df80d01477727e9e1a0f660))
+* **unifipoller:** bump to v5.12.0 ([#424](https://github.com/szpaczyna/rpi-k3s/issues/424)) ([88581f0](https://github.com/szpaczyna/rpi-k3s/commit/88581f0fdd1829a76c3196b18bdb7296e8a7197f))
+* **whoops:** bump to v1.3.7 ([#416](https://github.com/szpaczyna/rpi-k3s/issues/416)) ([aa67e8a](https://github.com/szpaczyna/rpi-k3s/commit/aa67e8a5b79a4de5a628b02b9604ded04acc8762))
+* **whoops:** bump to v1.4.2 ([#454](https://github.com/szpaczyna/rpi-k3s/issues/454)) ([cff2886](https://github.com/szpaczyna/rpi-k3s/commit/cff28869f3a1c90bfeac4bafecf1594e7160e4ff))
+
 ## [1.0.0](https://github.com/szpaczyna/rpi-k3s/compare/v0.7.0...v1.0.0) (2026-11-29)
 
 
