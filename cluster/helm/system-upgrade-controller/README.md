@@ -28,7 +28,7 @@ cd cluster/helm/system-upgrade-controller
 The argument is optional. `deploy` passes it as `k3sVersion`, which becomes the
 `version` on both Plans; without it, the value comes from `values.yaml`. The
 kubectl image the upgrade Jobs use is derived from the same version with the
-`+k3sN` and `-` suffixes removed. `v1.37.1+k3s1` gives `rancher/kubectl:v1.37.1`.
+`+k3sN` and `-` suffixes removed. `v1.37.1+k3s1` gives `alpine/kubectl:1.37.1`.
 
 A bare `helm install` with no version argument also uses the `k3sVersion` default
 in `values.yaml`. CI installs the chart into a kind cluster that way.

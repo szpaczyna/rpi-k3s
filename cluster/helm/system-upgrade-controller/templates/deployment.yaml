@@ -17,6 +17,8 @@ spec:
       {{- include "system-upgrade-controller.selectorLabels" . | nindent 6 }}
   template:
     metadata:
+      annotations:
+        checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
       labels:
         app.kubernetes.io/name: system-upgrade-controller
         app.kubernetes.io/component: controller
