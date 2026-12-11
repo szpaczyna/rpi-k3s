@@ -40,7 +40,7 @@ These values are passed to the controller as the `default-controller-env` Config
 | Variable | Value | Meaning |
 |---|---|---|
 | `SYSTEM_UPGRADE_CONTROLLER_THREADS` | `2` | Worker threads |
-| `SYSTEM_UPGRADE_JOB_ACTIVE_DEADLINE_SECONDS` | `900` | Time limit for one upgrade Job |
+| `SYSTEM_UPGRADE_JOB_ACTIVE_DEADLINE_SECONDS` | `3600` | Time limit for one upgrade Job |
 | `SYSTEM_UPGRADE_JOB_BACKOFF_LIMIT` | `99` | Retries before a Job is marked failed |
 | `SYSTEM_UPGRADE_JOB_TTL_SECONDS_AFTER_FINISH` | `900` | Cleanup delay for finished Jobs |
 | `SYSTEM_UPGRADE_PLAN_POLLING_INTERVAL` | `15m` | How often Plans are re-evaluated |
