@@ -106,8 +106,8 @@ persistence:
 
 csi:
   kubeletRootDir: null
-  attacherReplicaCount: 1
-  provisionerReplicaCount: 1
+  attacherReplicaCount: 2
+  provisionerReplicaCount: 2
   resizerReplicaCount: 1
   snapshotterReplicaCount: 1
 
