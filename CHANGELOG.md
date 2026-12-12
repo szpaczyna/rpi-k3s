@@ -1,4 +1,14 @@
 # Changelog
+## [1.1.1](https://github.com/szpaczyna/rpi-k3s/compare/v1.1.0...v1.1.1) (2026-12-12)
+
+
+### Miscellaneous
+
+* **deps:** update alpine/kubectl docker tag to v1.37.4 [patch] ([#462](https://github.com/szpaczyna/rpi-k3s/issues/462)) ([034b5eb](https://github.com/szpaczyna/rpi-k3s/commit/034b5ebd6fbc09e46967422b62de82c6ca8186ac))
+* **deps:** update dependency community.sops to v2.5.2 [patch] ([#458](https://github.com/szpaczyna/rpi-k3s/issues/458)) ([db157c5](https://github.com/szpaczyna/rpi-k3s/commit/db157c5e1f69d0a72b930b2abea047a268f8d12f))
+* **deps:** update goacme/lego docker tag to v5.10.2 [patch] ([#461](https://github.com/szpaczyna/rpi-k3s/issues/461)) ([fab5361](https://github.com/szpaczyna/rpi-k3s/commit/fab536116968da9947e694adf20824a6c349976b))
+* **whoops:** bump to v1.5.0 ([#459](https://github.com/szpaczyna/rpi-k3s/issues/459)) ([f02bf00](https://github.com/szpaczyna/rpi-k3s/commit/f02bf004b32216595fe67b72eed0a0e79b9caa74))
+
 ## [1.1.0](https://github.com/szpaczyna/rpi-k3s/compare/v1.0.0...v1.1.0) (2026-12-11)
 
 
