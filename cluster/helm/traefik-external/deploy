@@ -17,10 +17,6 @@ fi
 
 kubectl create namespace "${NAMESPACE}" --dry-run=client -o yaml | kubectl apply -f -
 
-# Gateway API CRDs (standard channel) come first: the chart creates
-# Gateway/HTTPRoute resources and would otherwise fail on a fresh cluster.
-# ./gateway-api-deploy
-
 HELM_ARGS=(upgrade --install "${RELEASE_NAME}" "${CHART}"
   --namespace "${NAMESPACE}"
   --create-namespace)
