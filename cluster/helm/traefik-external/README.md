@@ -323,8 +323,9 @@ spec:
 ## Gateway API CRDs
 
 Traefik's Helm chart no longer bundles Gateway API CRDs (removed
-upstream since chart v40.2.0). They are installed separately — see
-[`gateway-api.md`](gateway-api.md), installed by this chart's `deploy` script.
+upstream since chart v40.2.0). k3s v1.37 and later installs them through its
+packaged `gateway-api-crd` chart (`kube-system`), so nothing in this repo
+applies them.
 
 ## cert-manager integration
 

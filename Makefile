@@ -4,9 +4,9 @@ SHELL := /bin/bash
 CLUSTER_DIR := cluster/helm
 
 # Order matters for `make all`: networking/storage infra first, then
-# cert-manager + traefik (Gateway API CRDs + the websecure listener every
-# app's Certificate depends on), then lan-cert (the wildcard Secret
-# traefik-internal needs), then everything else.
+# cert-manager + traefik (the websecure listener every app's Certificate
+# depends on), then lan-cert (the wildcard Secret traefik-internal needs),
+# then everything else.
 INFRA        := metallb longhorn
 INGRESS      := cert-manager traefik-external lan-cert traefik-internal
 PLATFORM     := local-path-provisioner system-upgrade-controller apps-postgresql media-postgresql middlewares defaultbackend
