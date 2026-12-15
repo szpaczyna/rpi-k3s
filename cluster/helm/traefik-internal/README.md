@@ -19,8 +19,8 @@ and is separated from it by its own `GatewayClass`, not by its own namespace.
 
 Chart `traefik/traefik` at the `VERSION` pinned in `deploy`, image from the
 chart's `appVersion` (same chart version as the external instance, so both run
-the same Traefik), two
-replicas, no HPA since LAN traffic does not burst. The dashboard is served by
+the same Traefik), one
+replica scaled to two by HPA, since LAN traffic does not burst. The dashboard is served by
 the chart's dashboard IngressRoute on `websecure`, behind the `authelia`
 Middleware, with the `wildcard-home-tls` certificate:
 
