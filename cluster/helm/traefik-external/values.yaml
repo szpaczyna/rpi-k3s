@@ -26,7 +26,7 @@ deployment:
   kind: Deployment
   # -- Number of pods of the deployment (only applies when kind == Deployment).
   # Ignored for DaemonSet (one pod per matching node).
-  replicas: 2
+  replicas: 1
   # -- Number of old history to retain to allow rollback (If not set, default Kubernetes value is set to 10)
   revisionHistoryLimit:  # @schema type:[integer, null];minimum:0
   # -- Amount of time (in seconds) before Kubernetes will send the SIGKILL signal if Traefik does not shut down
@@ -900,8 +900,8 @@ autoscaling:
   # -- Create HorizontalPodAutoscaler object.
   # See EXAMPLES.md for more details.
   enabled: true
-  maxReplicas: 5
-  minReplicas: 2
+  maxReplicas: 3
+  minReplicas: 1
 
 persistence:
   # -- Enable persistence using Persistent Volume Claims
