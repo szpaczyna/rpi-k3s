@@ -17,9 +17,9 @@ and is separated from it by its own `GatewayClass`, not by its own namespace.
 | cert | Let's Encrypt, per app | Let's Encrypt `*.lan.shpaq.org`, mkcert leaf for `*.home` |
 | authentication | Authelia forwardAuth | Authelia forwardAuth on the web UIs |
 
-Chart `traefik/traefik` at the `VERSION` pinned in `deploy`, image pinned to
-`v3.7.15` (kept equal to the external instance so behaviour differences do
-not confound debugging), two
+Chart `traefik/traefik` at the `VERSION` pinned in `deploy`, image from the
+chart's `appVersion` (same chart version as the external instance, so both run
+the same Traefik), two
 replicas, no HPA since LAN traffic does not burst. The dashboard is served by
 the chart's dashboard IngressRoute on `websecure`, behind the `authelia`
 Middleware, with the `wildcard-home-tls` certificate:

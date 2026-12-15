@@ -27,9 +27,9 @@ constraints a shared namespace imposes.
 - **Service type `LoadBalancer`**, pinned to `10.0.0.40` via
   `service.spec.loadBalancerIP` — this is the same IP `ingress-nginx`
   used, transferred during cutover with zero DNS/router changes.
-- Chart: `traefik/traefik` at the `VERSION` pinned in `deploy`, image
-  pinned to `v3.7.15`. The image pin is deliberate and moves independently
-  of the chart's `appVersion`.
+- Chart: `traefik/traefik` at the `VERSION` pinned in `deploy`. The image
+  has no tag pin and follows the chart's `appVersion`, so a chart bump also
+  moves the image.
 - Dashboard served by the chart's dashboard IngressRoute on `websecure` at
   `https://traefik.lan.shpaq.org/dashboard/`, with the `wildcard-lan-tls`
   certificate. `websecure` on this instance is reachable from the internet, so

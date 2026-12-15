@@ -210,7 +210,7 @@ jobs:
         run: |
           # The middlewares chart renders only Traefik Middleware objects.
           # Pinned to the Traefik version the traefik-external chart runs.
-          kubectl apply --server-side -f https://raw.githubusercontent.com/traefik/traefik/v3.7.18/docs/content/reference/dynamic-configuration/kubernetes-crd-definition-v1.yml
+          kubectl apply --server-side -f https://raw.githubusercontent.com/traefik/traefik/v3.8.2/docs/content/reference/dynamic-configuration/kubernetes-crd-definition-v1.yml
       - name: Alias the longhorn StorageClass to kind's local-path provisioner
         if: steps.list.outputs.testable != ''
         run: |
