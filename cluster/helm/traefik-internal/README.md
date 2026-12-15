@@ -153,19 +153,15 @@ the external release does not. Routes reference the middlewares that already
 exist in `traefik`, for example `redirect-https@kubernetescrd`. Uninstalling
 the external release would break every `*.lan.shpaq.org` route.
 
-**GatewayClass scoping is done with a label.** The chart creates the
-`GatewayClass` but never tells the Traefik binary which one to serve, and
-Traefik 3.7 has no `gatewayClass` setting; `providers.kubernetesGateway.labelSelector`
-is the only filter it offers, applied to the GatewayClass object. Both
-instances carry a label for this:
+**GatewayClass scoping is done by name.** Each chart creates its own
+`GatewayClass` and points the Traefik binary at it:
 
 ```yaml
 gatewayClass:
-  labels:
-    ingress-role: internal          # external in the other chart
+  name: "traefik-internal"          # "traefik" in the other chart
 providers:
   kubernetesGateway:
-    labelSelector: "ingress-role=internal"
+    gatewayClass: "traefik-internal"
 ```
 
 Without it, each instance reconciles both Gateways: routes meant for one

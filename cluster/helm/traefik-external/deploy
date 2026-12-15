@@ -28,6 +28,6 @@ HELM_ARGS+=(--values values.yaml)
 # and are provisioned by each application's Helm chart (Certificate
 # resources rendered into `traefik`) — nothing extra to apply here.
 #
-# The ingress-role label plus the matching labelSelector are what stop this
+# providers.kubernetesGateway.gatewayClass in values.yaml is what stops this
 # instance and ../traefik-internal from claiming each other's Gateway.
 helm "${HELM_ARGS[@]}"

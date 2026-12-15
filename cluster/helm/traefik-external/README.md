@@ -13,10 +13,10 @@ set `route.main.enabled` / `httpRoute.enabled` / `httproute.enabled` in
 `values.yaml`).
 
 A second instance serves `*.home` on the LAN only, from the same namespace,
-under [`../traefik-internal`](../traefik-internal). The two are kept apart by
-an `ingress-role` label on their `GatewayClass`, which each chart's
-`providers.kubernetesGateway.labelSelector` matches. That README covers the
-constraints a shared namespace imposes.
+under [`../traefik-internal`](../traefik-internal). Each chart sets
+`providers.kubernetesGateway.gatewayClass` to its own `GatewayClass`, which
+keeps the two apart. That README covers the constraints a shared namespace
+imposes.
 
 ## Topology
 
