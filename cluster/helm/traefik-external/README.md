@@ -20,8 +20,8 @@ imposes.
 
 ## Topology
 
-- **Deployment** with 2 replicas (scaled to 2-5 by HPA) and
-  `topologySpreadConstraints` for HA across nodes, scoped by
+- **Deployment** with 1 replica (scaled to 1-3 by HPA) and
+  `topologySpreadConstraints` that spread scaled-up pods across nodes, scoped by
   `app.kubernetes.io/instance` so the LAN instance's pods are not counted
   against this one's spread.
 - **Service type `LoadBalancer`**, pinned to `10.0.0.40` via

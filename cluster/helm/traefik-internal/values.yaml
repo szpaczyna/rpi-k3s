@@ -850,7 +850,7 @@ service:
 autoscaling:
   # -- Create HorizontalPodAutoscaler object.
   # See EXAMPLES.md for more details.
-  # LAN traffic does not burst; two fixed replicas are enough.
+  # LAN traffic does not burst; a second pod is enough headroom.
   enabled: true
   maxReplicas: 2
   minReplicas: 1
