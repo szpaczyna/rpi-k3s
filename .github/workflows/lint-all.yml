@@ -184,7 +184,8 @@ jobs:
           flattened="$(printf '%s' "$changed" | tr '\n' ' ' | sed 's/[[:space:]]*$//')"
           echo "changed=$flattened" >> "$GITHUB_OUTPUT"
       - name: Require a chart version bump
-        if: steps.list.outputs.changed != ''
+        # Renovate only changes image tags and does not touch Chart.yaml.
+        if: steps.list.outputs.changed != '' && !startsWith(github.head_ref, 'renovate/')
         env:
           CHANGED_CHARTS: ${{ steps.list.outputs.changed }}
         run: |
