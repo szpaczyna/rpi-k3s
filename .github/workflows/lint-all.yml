@@ -147,6 +147,21 @@ jobs:
           eligible="${eligible# }"
           echo "Eligible charts: ${eligible:-none}"
           echo "eligible=$eligible" >> "$GITHUB_OUTPUT"
+          # A change that only touches image/tag lines in values.yaml (Renovate)
+          # is linted but not installed on kind.
+          base="$(git merge-base origin/main HEAD)"
+          testable=""
+          for c in $eligible; do
+            files="$(git diff --name-only "$base" HEAD -- "$c")"
+            lines="$(git diff -U0 "$base" HEAD -- "$c/values.yaml" | grep -E '^[+-]' | grep -vE '^(\+\+\+|---) ' || true)"
+            if [ "$files" = "$c/values.yaml" ] && [ -n "$lines" ] \
+              && ! printf '%s\n' "$lines" | grep -qvE '^[+-][[:space:]]*(-[[:space:]]+)?(tag|image|repository|digest):'; then
+              echo "Skipping install of $c (image reference change only)"; continue
+            fi
+            testable="$testable $c"
+          done
+          testable="${testable# }"
+          echo "testable=$testable" >> "$GITHUB_OUTPUT"
       - name: Require a chart version bump
         # Renovate only changes image tags and does not touch Chart.yaml.
         if: steps.list.outputs.changed != '' && !startsWith(github.head_ref, 'renovate/')
@@ -170,23 +185,34 @@ jobs:
             fi
           done
           exit "$fail"
-      - name: Create kind cluster
+      - name: Lint eligible charts
         if: steps.list.outputs.eligible != ''
+        env:
+          ELIGIBLE_CHARTS: ${{ steps.list.outputs.eligible }}
+        run: |
+          set -euo pipefail
+          for c in $ELIGIBLE_CHARTS; do
+            echo "Linting $c"
+            helm dependency update "$c" || true
+            helm lint "$c"
+          done
+      - name: Create kind cluster
+        if: steps.list.outputs.testable != ''
         uses: helm/kind-action@v1.15.2
         with:
           version: v0.33.0
       - name: Install Gateway API CRDs
-        if: steps.list.outputs.eligible != ''
+        if: steps.list.outputs.testable != ''
         run: |
           kubectl apply -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.2.1/standard-install.yaml
       - name: Install Traefik CRDs
-        if: steps.list.outputs.eligible != ''
+        if: steps.list.outputs.testable != ''
         run: |
           # The middlewares chart renders only Traefik Middleware objects.
           # Pinned to the Traefik version the traefik-external chart runs.
           kubectl apply --server-side -f https://raw.githubusercontent.com/traefik/traefik/v3.7.18/docs/content/reference/dynamic-configuration/kubernetes-crd-definition-v1.yml
       - name: Alias the longhorn StorageClass to kind's local-path provisioner
-        if: steps.list.outputs.eligible != ''
+        if: steps.list.outputs.testable != ''
         run: |
           # Several charts hardcode storageClassName: longhorn, which doesn't
           # exist on this ephemeral kind cluster (no Longhorn installed) and
@@ -204,7 +230,7 @@ jobs:
           volumeBindingMode: WaitForFirstConsumer
           EOF
       - name: Label kind nodes so worker-pinned charts can schedule
-        if: steps.list.outputs.eligible != ''
+        if: steps.list.outputs.testable != ''
         run: |
           # Workloads in this cluster are pinned to kubernetes.io/role: worker,
           # which is a convention of the real fleet. kind has no such label, so
@@ -213,7 +239,7 @@ jobs:
           # to the kind nodes so those charts can actually schedule here.
           kubectl label node --all kubernetes.io/role=worker
       - name: Install cert-manager
-        if: steps.list.outputs.eligible != ''
+        if: steps.list.outputs.testable != ''
         run: |
           helm repo add jetstack https://charts.jetstack.io
           helm repo update
@@ -223,19 +249,18 @@ jobs:
             --set crds.enabled=true \
             --wait \
             --timeout 5m
-      - name: Lint & install eligible charts
-        if: steps.list.outputs.eligible != ''
+      - name: Install testable charts
+        if: steps.list.outputs.testable != ''
         env:
           # Through the environment rather than ${{ }} interpolation, so the
           # value cannot end up parsed as shell.
-          ELIGIBLE_CHARTS: ${{ steps.list.outputs.eligible }}
+          TESTABLE_CHARTS: ${{ steps.list.outputs.testable }}
         run: |
           set -euo pipefail
           kubectl create namespace chart-test || true
-          for c in $ELIGIBLE_CHARTS; do
+          for c in $TESTABLE_CHARTS; do
             echo "Processing $c";
             helm dependency update "$c" || true
-            helm lint "$c"
             rel="test-$(basename "$c")"
             # Charts with an httpRoute.enabled toggle render a cert-manager
             # Certificate for a real public hostname via ACME. That can never
@@ -278,6 +303,6 @@ jobs:
             helm uninstall "$rel" --namespace chart-test || true
           done
           kubectl delete namespace chart-test || true
-      - name: No eligible charts
-        if: steps.list.outputs.eligible == ''
-        run: echo 'No changed Helm charts with a values.yaml to test.'
+      - name: No charts to install
+        if: steps.list.outputs.testable == ''
+        run: echo 'No changed Helm chart needs an install test.'
