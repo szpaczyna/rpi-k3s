@@ -125,53 +125,6 @@ jobs:
           version: v4.3.3
       - name: Set up chart-testing
         uses: helm/chart-testing-action@v2.9.0
-      - name: Create kind cluster
-        uses: helm/kind-action@v1.15.2
-        with:
-          version: v0.33.0
-      - name: Install Gateway API CRDs
-        run: |
-          kubectl apply -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.2.1/standard-install.yaml
-      - name: Install Traefik CRDs
-        run: |
-          # The middlewares chart renders only Traefik Middleware objects.
-          # Pinned to the Traefik version the traefik-external chart runs.
-          kubectl apply --server-side -f https://raw.githubusercontent.com/traefik/traefik/v3.7.18/docs/content/reference/dynamic-configuration/kubernetes-crd-definition-v1.yml
-      - name: Alias the longhorn StorageClass to kind's local-path provisioner
-        run: |
-          # Several charts hardcode storageClassName: longhorn, which doesn't
-          # exist on this ephemeral kind cluster (no Longhorn installed) and
-          # left their PVCs stuck Pending. Installing Longhorn itself here
-          # isn't practical for a kind-based CI runner, so point a
-          # StorageClass named "longhorn" at kind's built-in local-path
-          # provisioner instead; the charts under test only need their PVC to
-          # bind, not real Longhorn semantics.
-          kubectl apply -f - <<'EOF'
-          apiVersion: storage.k8s.io/v1
-          kind: StorageClass
-          metadata:
-            name: longhorn
-          provisioner: rancher.io/local-path
-          volumeBindingMode: WaitForFirstConsumer
-          EOF
-      - name: Label kind nodes so worker-pinned charts can schedule
-        run: |
-          # Workloads in this cluster are pinned to kubernetes.io/role: worker,
-          # which is a convention of the real fleet. kind has no such label, so
-          # every worker-pinned Deployment and DaemonSet stays Pending and
-          # `helm install --wait` times out with Available: 0/1. Add the label
-          # to the kind nodes so those charts can actually schedule here.
-          kubectl label node --all kubernetes.io/role=worker
-      - name: Install cert-manager
-        run: |
-          helm repo add jetstack https://charts.jetstack.io
-          helm repo update
-          helm upgrade --install cert-manager jetstack/cert-manager \
-            --namespace cert-manager \
-            --create-namespace \
-            --set crds.enabled=true \
-            --wait \
-            --timeout 5m
       - name: List changed charts
         id: list
         run: |
@@ -183,6 +136,32 @@ jobs:
           # the next step word-splits anyway.
           flattened="$(printf '%s' "$changed" | tr '\n' ' ' | sed 's/[[:space:]]*$//')"
           echo "changed=$flattened" >> "$GITHUB_OUTPUT"
+          eligible=""
+          for c in $flattened; do
+            if [ ! -f "$c/Chart.yaml" ]; then
+              echo "Skipping $c (no Chart.yaml)"; continue; fi
+            if [ ! -f "$c/values.yaml" ]; then
+              echo "Skipping $c (no values.yaml - likely encrypted externally)"; continue; fi
+            eligible="$eligible $c"
+          done
+          eligible="${eligible# }"
+          echo "Eligible charts: ${eligible:-none}"
+          echo "eligible=$eligible" >> "$GITHUB_OUTPUT"
+          # A change that only touches image/tag lines in values.yaml (Renovate)
+          # is linted but not installed on kind.
+          base="$(git merge-base origin/main HEAD)"
+          testable=""
+          for c in $eligible; do
+            files="$(git diff --name-only "$base" HEAD -- "$c")"
+            lines="$(git diff -U0 "$base" HEAD -- "$c/values.yaml" | grep -E '^[+-]' | grep -vE '^(\+\+\+|---) ' || true)"
+            if [ "$files" = "$c/values.yaml" ] && [ -n "$lines" ] \
+              && ! printf '%s\n' "$lines" | grep -qvE '^[+-][[:space:]]*(-[[:space:]]+)?(tag|image|repository|digest):'; then
+              echo "Skipping install of $c (image reference change only)"; continue
+            fi
+            testable="$testable $c"
+          done
+          testable="${testable# }"
+          echo "testable=$testable" >> "$GITHUB_OUTPUT"
       - name: Require a chart version bump
         # Renovate only changes image tags and does not touch Chart.yaml.
         if: steps.list.outputs.changed != '' && !startsWith(github.head_ref, 'renovate/')
@@ -206,31 +185,82 @@ jobs:
             fi
           done
           exit "$fail"
-      - name: Lint & install eligible charts (skip missing values.yaml)
-        if: steps.list.outputs.changed != ''
+      - name: Lint eligible charts
+        if: steps.list.outputs.eligible != ''
+        env:
+          ELIGIBLE_CHARTS: ${{ steps.list.outputs.eligible }}
+        run: |
+          set -euo pipefail
+          for c in $ELIGIBLE_CHARTS; do
+            echo "Linting $c"
+            helm dependency update "$c" || true
+            helm lint "$c"
+          done
+      - name: Create kind cluster
+        if: steps.list.outputs.testable != ''
+        uses: helm/kind-action@v1.15.2
+        with:
+          version: v0.33.0
+      - name: Install Gateway API CRDs
+        if: steps.list.outputs.testable != ''
+        run: |
+          kubectl apply -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.2.1/standard-install.yaml
+      - name: Install Traefik CRDs
+        if: steps.list.outputs.testable != ''
+        run: |
+          # The middlewares chart renders only Traefik Middleware objects.
+          # Pinned to the Traefik version the traefik-external chart runs.
+          kubectl apply --server-side -f https://raw.githubusercontent.com/traefik/traefik/v3.7.18/docs/content/reference/dynamic-configuration/kubernetes-crd-definition-v1.yml
+      - name: Alias the longhorn StorageClass to kind's local-path provisioner
+        if: steps.list.outputs.testable != ''
+        run: |
+          # Several charts hardcode storageClassName: longhorn, which doesn't
+          # exist on this ephemeral kind cluster (no Longhorn installed) and
+          # left their PVCs stuck Pending. Installing Longhorn itself here
+          # isn't practical for a kind-based CI runner, so point a
+          # StorageClass named "longhorn" at kind's built-in local-path
+          # provisioner instead; the charts under test only need their PVC to
+          # bind, not real Longhorn semantics.
+          kubectl apply -f - <<'EOF'
+          apiVersion: storage.k8s.io/v1
+          kind: StorageClass
+          metadata:
+            name: longhorn
+          provisioner: rancher.io/local-path
+          volumeBindingMode: WaitForFirstConsumer
+          EOF
+      - name: Label kind nodes so worker-pinned charts can schedule
+        if: steps.list.outputs.testable != ''
+        run: |
+          # Workloads in this cluster are pinned to kubernetes.io/role: worker,
+          # which is a convention of the real fleet. kind has no such label, so
+          # every worker-pinned Deployment and DaemonSet stays Pending and
+          # `helm install --wait` times out with Available: 0/1. Add the label
+          # to the kind nodes so those charts can actually schedule here.
+          kubectl label node --all kubernetes.io/role=worker
+      - name: Install cert-manager
+        if: steps.list.outputs.testable != ''
+        run: |
+          helm repo add jetstack https://charts.jetstack.io
+          helm repo update
+          helm upgrade --install cert-manager jetstack/cert-manager \
+            --namespace cert-manager \
+            --create-namespace \
+            --set crds.enabled=true \
+            --wait \
+            --timeout 5m
+      - name: Install testable charts
+        if: steps.list.outputs.testable != ''
         env:
           # Through the environment rather than ${{ }} interpolation, so the
           # value cannot end up parsed as shell.
-          CHANGED_CHARTS: ${{ steps.list.outputs.changed }}
+          TESTABLE_CHARTS: ${{ steps.list.outputs.testable }}
         run: |
           set -euo pipefail
-          changed="$CHANGED_CHARTS"
-          eligible=""
-          for c in ${changed}; do
-            if [ ! -f "$c/Chart.yaml" ]; then
-              echo "Skipping $c (no Chart.yaml)"; continue; fi
-            if [ ! -f "$c/values.yaml" ]; then
-              echo "Skipping $c (no values.yaml - likely encrypted externally)"; continue; fi
-            eligible="$eligible $c"
-          done
-          if [ -z "$eligible" ]; then
-            echo "No eligible charts with values.yaml to test."; exit 0; fi
-          echo "Eligible charts: $eligible"
           kubectl create namespace chart-test || true
-          for c in $eligible; do
+          for c in $TESTABLE_CHARTS; do
             echo "Processing $c";
             helm dependency update "$c" || true
-            helm lint "$c"
             rel="test-$(basename "$c")"
             # Charts with an httpRoute.enabled toggle render a cert-manager
             # Certificate for a real public hostname via ACME. That can never
@@ -273,6 +303,6 @@ jobs:
             helm uninstall "$rel" --namespace chart-test || true
           done
           kubectl delete namespace chart-test || true
-      - name: No chart changes
-        if: steps.list.outputs.changed == ''
-        run: echo 'No Helm chart changes detected.'
+      - name: No charts to install
+        if: steps.list.outputs.testable == ''
+        run: echo 'No changed Helm chart needs an install test.'
