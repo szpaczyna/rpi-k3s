@@ -11,7 +11,8 @@
 image:  # @schema additionalProperties: false
   # -- Traefik image repository. Left null so the chart resolves the official
   repository:  # @schema type:[string, null]
-  tag: "v3.7.15"
+  # -- Empty so the image follows the chart appVersion, which Renovate bumps.
+  tag:  # @schema type:[string, null]
   pullPolicy: IfNotPresent
 
 # -- Add additional label to all resources
