@@ -203,8 +203,7 @@ gatewayClass:  # @schema additionalProperties: false
   # -- Set a custom name to GatewayClass
   name: "traefik-internal"
   # -- Additional gatewayClass labels (e.g. for filtering gateway objects by custom labels)
-  labels:
-    ingress-role: internal
+  labels: {}
 
 api:
   # -- Enable the dashboard
@@ -346,11 +345,10 @@ providers:  # @schema additionalProperties: false
     experimentalChannel: false
     # -- Array of namespaces to watch. If left empty, Traefik watches all namespaces.
     namespaces: []
-    # -- A label selector can be defined to filter on specific GatewayClass objects only.
-    # Traefik 3.7 has no gatewayClass setting, so the label is the only way to
-    # scope the provider. Both instances watch this namespace; without it each
-    # one claims both Gateways and overwrites the other's routes and status.
-    labelSelector: "ingress-role=internal"
+    # -- GatewayClass this instance serves. Both instances watch this namespace;
+    # without it each one claims both Gateways and overwrites the other's
+    # routes and status.
+    gatewayClass: "traefik-internal"
     # -- Defines whether to use Native Kubernetes load-balancing mode by default.
     nativeLBByDefault: false
     statusAddress:
@@ -636,9 +634,6 @@ tracing:  # @schema additionalProperties: false
 # -- Additional arguments to be passed at Traefik's binary
 # See [CLI Reference](https://docs.traefik.io/reference/static-configuration/cli/)
 # Use curly braces to pass values: `helm install --set="additionalArguments={--providers.kubernetesingress.ingressclass=traefik-internal,--log.level=DEBUG}"`
-# Kept empty: GatewayClass scoping happens through
-# providers.kubernetesGateway.labelSelector, which is the only filter Traefik
-# 3.7 offers. There is no --providers.kubernetesgateway.gatewayclass flag.
 additionalArguments: []
 #  - "--log.level=DEBUG"
 
