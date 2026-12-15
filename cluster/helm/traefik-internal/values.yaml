@@ -851,8 +851,8 @@ autoscaling:
   # -- Create HorizontalPodAutoscaler object.
   # See EXAMPLES.md for more details.
   # LAN traffic does not burst; two fixed replicas are enough.
-  enabled: false
-  maxReplicas: 3
+  enabled: true
+  maxReplicas: 2
   minReplicas: 1
 
 persistence:
