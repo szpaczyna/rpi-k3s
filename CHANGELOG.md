@@ -1,4 +1,11 @@
 # Changelog
+## [1.1.2](https://github.com/szpaczyna/rpi-k3s/compare/v1.1.1...v1.1.2) (2026-12-19)
+
+
+### Bug Fixes
+
+* **booklore:** move back to the Temurin base image ([#491](https://github.com/szpaczyna/rpi-k3s/issues/491)) ([94c4924](https://github.com/szpaczyna/rpi-k3s/commit/94c4924a21e5f85b5fdf8bebf2d469cc8b2b1592))
+
 ## [1.1.1](https://github.com/szpaczyna/rpi-k3s/compare/v1.1.0...v1.1.1) (2026-12-19)
 
 
