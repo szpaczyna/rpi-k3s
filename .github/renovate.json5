@@ -7,6 +7,9 @@
   prConcurrentLimit: 0,
   branchConcurrentLimit: 0,
   commitMessageSuffix: "[{{updateType}}]",
+  labels: ["dependencies", "patch"],
+  semanticCommits: "enabled",
+  semanticCommitType: "fix",
   customManagers: [
     {
       customType: "regex",

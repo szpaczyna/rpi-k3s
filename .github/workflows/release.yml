@@ -1,5 +1,5 @@
 ---
-name: Manual Release Please
+name: Release Please
 
 on:
   push:
@@ -7,17 +7,23 @@ on:
       - main
   workflow_dispatch:
 
-permissions:
-  contents: write
-  pull-requests: write
-  issues: write
+permissions: {}
+
+concurrency:
+  group: release-please
+  cancel-in-progress: false
 
 jobs:
   create-release-pr:
     runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
     steps:
-    - name: Release Please - Create PR or GitHub Release
-      uses: googleapis/release-please-action@v5.0.4
-      with:
-        config-file: release-please-config.json
-        manifest-file: .release-please-manifest.json
+      - name: Release Please - Create PR or GitHub Release
+        uses: googleapis/release-please-action@v5.0.4
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json

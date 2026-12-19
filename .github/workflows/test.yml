@@ -1,5 +1,5 @@
 ---
-name: Lint & Validate
+name: Test
 permissions:
   contents: read
 
@@ -22,7 +22,7 @@ jobs:
     name: YAML Lint
     runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - name: yamllint
         uses: ibiqlik/action-yamllint@v3.1.1
         with:
@@ -33,7 +33,7 @@ jobs:
     name: Markdown Lint
     runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - name: markdownlint (informational)
         continue-on-error: true
         uses: DavidAnson/markdownlint-cli2-action@v25
@@ -47,7 +47,7 @@ jobs:
     name: ShellCheck
     runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - name: ShellCheck
         run: |
           git ls-files -z -- ':!:provision/ansible/roles/dotfiles/files/zsh-plugins/**' ':!:*.enc.*' \
@@ -60,7 +60,7 @@ jobs:
     name: Kubeconform (Rendered Helm & Raw Manifests)
     runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - name: Set up Helm
         uses: azure/setup-helm@v5.1.0
         with:
@@ -101,7 +101,7 @@ jobs:
     name: Kube Linter
     runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - name: kube-linter
         uses: stackrox/kube-linter-action@v1.0.7
         with:
@@ -115,7 +115,7 @@ jobs:
     # The cluster is arm64 and some images (booklore) ship no amd64 build.
     runs-on: ubuntu-26.04-arm
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           # ensure full fetch so ct can compare against origin/main (avoid targetBranch does not exist errors)
           fetch-depth: 0
