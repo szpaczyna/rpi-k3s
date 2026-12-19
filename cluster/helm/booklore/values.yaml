@@ -34,7 +34,7 @@ image:
   # repository: ghcr.io/booklore-app/booklore
   repository: szpaczyn/booklore
   pullPolicy: IfNotPresent
-  tag: "v2.4.0-corretto"
+  tag: "v2.4.0"
 
 # entrypoint.sh drops to this uid/gid; must match ownership of the media library.
 appUser:
