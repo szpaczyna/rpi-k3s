@@ -1,5 +1,5 @@
 ---
-name: Test
+name: Continuous Integration
 permissions:
   contents: read
 
