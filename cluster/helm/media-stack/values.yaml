@@ -265,7 +265,7 @@ images:
     tag: "v2.3.0"
   transmissionExporter:
     repository: "szpaczyn/transmission-exporter"
-    tag: "v1.0.3"
+    tag: "v1.0.4"
   busybox:
     repository: "busybox"
     tag: "1.38.0"
