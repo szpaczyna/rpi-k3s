@@ -97,7 +97,7 @@ cluster/
   helm/          # Helm charts and deploy scripts
 scripts/         # Deploy template and SOPS check helper
 assets/          # Logos and images
-.github/         # CI workflows (lint-all, release-please)
+.github/         # CI workflows (continuous-integration, release-please)
 ```
 
 ### Secrets

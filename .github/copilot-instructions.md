@@ -17,7 +17,7 @@ This repository is infrastructure-as-code for a Raspberry Pi k3s homelab. Treat 
 - `docs`: GitHub Pages documentation site.
 - `assets`: logos and images.
 - `WiP`: work-in-progress notes and migration material; not deployed.
-- `.github/workflows/lint-all.yml`: primary CI validation workflow.
+- `.github/workflows/continuous-integration.yml`: primary CI validation workflow.
 
 ## YAML and manifest rules
 
@@ -62,7 +62,7 @@ This repository is infrastructure-as-code for a Raspberry Pi k3s homelab. Treat 
 
 ## CI and validation rules
 
-- Treat `.github/workflows/lint-all.yml` as the primary source of truth for validation behavior.
+- Treat `.github/workflows/continuous-integration.yml` as the primary source of truth for validation behavior.
 - Keep changes compatible with existing checks: yamllint, shellcheck, kubeconform, kube-linter, chart testing, and ansible-lint.
 - Do not change CI workflows or linter configs unless the task is specifically about CI or linting.
 - Respect current repository tradeoffs: some kube-linter findings are intentionally excluded and should not be "fixed" unless requested.
@@ -100,7 +100,7 @@ This repository is infrastructure-as-code for a Raspberry Pi k3s homelab. Treat 
 - Do not edit encrypted or sensitive files unless the task specifically requires it.
 - Do not make opportunistic "best practice" changes across manifests.
 - Do not assume the cluster, secrets, or external services are available for validation.
-- Do not treat deprecated workflows as the main validation path when they differ from `lint-all.yml`.
+- Do not treat deprecated workflows as the main validation path when they differ from `continuous-integration.yml`.
 - Do not edit files under `WiP/` unless the task is explicitly about them.
 
 ## Expected Copilot behavior
