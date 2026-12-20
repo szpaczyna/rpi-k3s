@@ -10,8 +10,8 @@
 <br>
 <br>
 <p>
-  <a href="https://github.com/szpaczyna/rpi-k3s/actions/workflows/lint-all.yml">
-    <img src="https://github.com/szpaczyna/rpi-k3s/actions/workflows/lint-all.yml/badge.svg" alt="Lint & Validate" />
+  <a href="https://github.com/szpaczyna/rpi-k3s/actions/workflows/continuous-integration.yml">
+    <img src="https://github.com/szpaczyna/rpi-k3s/actions/workflows/continuous-integration.yml/badge.svg" alt="Continuous Integration" />
   </a>
   <a href="https://github.com/szpaczyna/rpi-k3s/actions/workflows/release.yml">
     <img src="https://github.com/szpaczyna/rpi-k3s/actions/workflows/release.yml/badge.svg" alt="Release Please" />
@@ -97,7 +97,7 @@ cluster/
   helm/          # Helm charts and deploy scripts
 scripts/         # Deploy template and SOPS check helper
 assets/          # Logos and images
-.github/         # CI workflows (lint-all, release-please)
+.github/         # CI workflows (continuous-integration, release-please)
 ```
 
 ### Secrets
@@ -120,7 +120,7 @@ sops -d ./<file>.enc.yaml     # view without editing
 
 | Workflow | Purpose |
 |----------|---------|
-| [lint-all](.github/workflows/lint-all.yml) | YAML lint, Markdown lint, ShellCheck, Kubeconform, Kube-linter, Chart Testing |
+| [continuous-integration](.github/workflows/continuous-integration.yml) | YAML lint, Markdown lint, ShellCheck, Kubeconform, Kube-linter, Chart Testing |
 | [release](.github/workflows/release.yml) | Release Please (automated versioning) |
 | [readme_append](.github/workflows/readme_append.yml) | README metadata updates |
 
