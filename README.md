@@ -16,6 +16,9 @@
   <a href="https://github.com/szpaczyna/rpi-k3s/actions/workflows/release.yml">
     <img src="https://github.com/szpaczyna/rpi-k3s/actions/workflows/release.yml/badge.svg" alt="Release Please" />
   </a>
+  <a href="https://buymeacoffee.com/shpaq">
+    <img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-shpaq-FFDD00?logo=buymeacoffee&logoColor=black" alt="Buy Me a Coffee" />
+  </a>
 </p>
 
 <!--START_SECTION_PROFILE_VIEWS:readme-info-->
