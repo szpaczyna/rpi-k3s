@@ -1,6 +1,5 @@
 ---
-# whitepi (OpenSSH 10.5) loads the ML-DSA hybrid host key but starts offering
-# it only after an OpenSSH upgrade; redpi (10.6) offers it now.
+# Only the Gentoo hosts have the ML-DSA hybrid host key file.
 sshd_host_keys:
   - /etc/ssh/ssh_host_ed25519_key
   - /etc/ssh/ssh_host_mldsa44_ed25519_key

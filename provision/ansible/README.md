@@ -300,16 +300,20 @@ Two distro differences are variables rather than separate templates:
 `sshd_sftp_subsystem_path` (`/usr/lib/openssh/sftp-server` vs
 `/usr/lib64/misc/sftp-server`) and `sshd_service_name` (`ssh` vs `sshd`).
 
-Algorithms are pinned instead of left at the stock defaults, which on the
-fleet's OpenSSH (10.2 and newer) also offer `ecdh-sha2-nistp*` key exchange,
-CTR ciphers (and with them SHA-1 MACs), RSA/ECDSA host keys and `rsa-sha2-*`
-user keys. The pinned lists are `sshd_kex_algorithms` (post-quantum
-`mlkem768x25519-sha256` first), `sshd_ciphers` (AEAD only, so MACs are never
-negotiated), `sshd_host_keys` (only the listed files load, so RSA and ECDSA
-host keys are never offered) and `sshd_pubkey_accepted_algorithms` (Ed25519,
-which covers the machine automation keys). The Gentoo hosts add the
-`ssh_host_mldsa44_ed25519` file through `group_vars/gentoo/sshd.yml`: redpi
-(OpenSSH 10.6) offers it, whitepi (10.5) only after an OpenSSH upgrade.
+Algorithms are pinned instead of left at the stock defaults, which also offer
+`ecdh-sha2-nistp*` key exchange, CTR ciphers (and with them SHA-1 MACs),
+RSA/ECDSA host keys and `rsa-sha2-*` user keys. The pinned lists are
+`sshd_kex_algorithms` (post-quantum `mlkem768x25519-sha256` first),
+`sshd_ciphers` (AEAD only, so MACs are never negotiated), `sshd_host_keys` (only
+the listed files load, so RSA and ECDSA host keys are never offered) and
+`sshd_pubkey_accepted_algorithms` (Ed25519, which covers the machine automation
+keys, plus `sk-ssh-ed25519` for a FIDO2 hardware key). The Gentoo hosts, the
+only ones with an `ssh_host_mldsa44_ed25519` key, add it through
+`group_vars/gentoo/sshd.yml`.
+
+`DisableForwarding yes` turns off agent, TCP, Unix socket and X11 forwarding,
+and `AllowUsers root` limits SSH logins to the one account Ansible and the
+operator use.
 
 `tasks/sshd.yml` renders `/etc/ssh/sshd_config` with `validate: /usr/sbin/sshd -t
 -f %s`, so a config sshd cannot parse is never installed. The handler reloads
