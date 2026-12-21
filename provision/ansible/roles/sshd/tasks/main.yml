@@ -1,4 +1,9 @@
 ---
+# Before the config: sshd_config names the certificate as a HostCertificate.
+- name: Host certificate
+  ansible.builtin.include_tasks: host_cert.yml
+  tags: ['sshd']
+
 - name: SSH configuration
   ansible.builtin.include_tasks: sshd.yml
   tags: ['sshd']

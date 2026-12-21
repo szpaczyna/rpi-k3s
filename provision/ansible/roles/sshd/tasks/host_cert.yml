@@ -1,0 +1,74 @@
+---
+# Prints the host key, its fingerprint, then the certified key, signing CA and
+# principals of the installed certificate, if any.
+- name: Inspect the Ed25519 host key and its certificate
+  ansible.builtin.shell: |
+    set -euo pipefail
+    pub=/etc/ssh/ssh_host_ed25519_key.pub
+    cert=/etc/ssh/ssh_host_ed25519_key-cert.pub
+    cat "$pub"
+    ssh-keygen -lf "$pub" | cut -d' ' -f2
+    if [ -f "$cert" ]; then
+      ssh-keygen -L -f "$cert" | awk '
+        /Public key:/ { print $4 }
+        /Signing CA:/ { print $4 }
+        /Principals:/ { p = 1; next }
+        /Critical Options:/ { p = 0 }
+        p { s = s (s ? "," : "") $1 }
+        END { print s }'
+    fi
+  args:
+    executable: /bin/bash
+  register: sshd_host_cert_inspect
+  changed_when: false
+  check_mode: false
+  tags: ['sshd']
+- name: Decide whether the host certificate is current
+  ansible.builtin.set_fact:
+    sshd_host_cert_current: >-
+      {{ sshd_host_cert_inspect.stdout_lines[1:] == [
+           sshd_host_cert_inspect.stdout_lines[1],
+           sshd_host_cert_inspect.stdout_lines[1],
+           lookup('ansible.builtin.pipe', 'ssh-keygen -lf ' ~ role_path ~ '/files/ssh_host_ca.pub').split()[1],
+           sshd_host_cert_principals | join(',')] }}
+
+# The CA key never touches the disk: it lives in a throwaway ssh-agent, one per
+# host so parallel forks cannot unload each other's key, and ssh-keygen -U signs
+# through it. Signing changes nothing on the host, so it also runs in check
+# mode to give a real diff.
+  tags: ['sshd']
+- name: Sign the host key
+  ansible.builtin.shell: |
+    set -euo pipefail
+    work=$(mktemp -d)
+    eval "$(ssh-agent -s)" >/dev/null
+    trap 'ssh-agent -k >/dev/null; rm -rf "$work"' EXIT
+    printf '%s\n' "$HOST_PUB" > "$work/host.pub"
+    sops -d --input-type json --output-type binary "$CA_ENC" | ssh-add -q -
+    ssh-keygen -q -U -s "$CA_PUB" -h -I "$KEY_ID" -n "$PRINCIPALS" "$work/host.pub"
+    cat "$work/host-cert.pub"
+  args:
+    executable: /bin/bash
+  environment:
+    CA_PUB: "{{ role_path }}/files/ssh_host_ca.pub"
+    CA_ENC: "{{ role_path }}/files/ssh_host_ca.enc.json"
+    HOST_PUB: "{{ sshd_host_cert_inspect.stdout_lines[0] }}"
+    KEY_ID: "{{ inventory_hostname }}"
+    PRINCIPALS: "{{ sshd_host_cert_principals | join(',') }}"
+  delegate_to: localhost
+  become: false
+  check_mode: false
+  register: sshd_host_cert_signed
+  changed_when: false
+  when: not sshd_host_cert_current | bool
+  tags: ['sshd']
+- name: Install the host certificate
+  ansible.builtin.copy:
+    content: "{{ sshd_host_cert_signed.stdout }}\n"
+    dest: /etc/ssh/ssh_host_ed25519_key-cert.pub
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Reload sshd
+  when: not sshd_host_cert_current | bool
+  tags: ['sshd']
