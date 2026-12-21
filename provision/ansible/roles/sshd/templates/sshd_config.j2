@@ -21,6 +21,15 @@ AuthenticationMethods publickey
 UsePAM yes
 PermitEmptyPasswords no
 
+# Pinned: the stock lists also offer NIST-curve key exchange, CTR ciphers
+# (and with them the SHA-1 MACs), RSA/ECDSA host keys and rsa-sha2 user keys.
+KexAlgorithms {{ sshd_kex_algorithms | join(',') }}
+Ciphers {{ sshd_ciphers | join(',') }}
+PubkeyAcceptedAlgorithms {{ sshd_pubkey_accepted_algorithms | join(',') }}
+{% for key in sshd_host_keys %}
+HostKey {{ key }}
+{% endfor %}
+
 LoginGraceTime 30
 MaxAuthTries 3
 MaxStartups 10:30:30

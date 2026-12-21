@@ -20,6 +20,30 @@ sshd_accept_env:
   - COLORTERM
   - NO_COLOR
 
+# --- pinned algorithms --------------------------------------------------------
+# Stock defaults on the fleet's OpenSSH (>= 10.2 everywhere) also offer
+# ecdh-sha2-nistp* key exchange, CTR ciphers (which pull the SHA-1 MACs back
+# in), RSA/ECDSA host keys, and rsa-sha2 user keys.
+sshd_kex_algorithms:
+  - mlkem768x25519-sha256
+  - sntrup761x25519-sha512
+  - curve25519-sha256
+
+# AEAD only: with no CTR cipher left to negotiate, the MACs list never applies.
+sshd_ciphers:
+  - chacha20-poly1305@openssh.com
+  - aes256-gcm@openssh.com
+
+# Only the listed host key files load, so RSA and ECDSA are never offered.
+# The gentoo group adds the ML-DSA hybrid key in group_vars.
+sshd_host_keys:
+  - /etc/ssh/ssh_host_ed25519_key
+
+# Covers every key the fleet uses: the operator's and the machine automation
+# keys are Ed25519.
+sshd_pubkey_accepted_algorithms:
+  - ssh-ed25519
+
 # --- fail2ban -----------------------------------------------------------------
 # Off everywhere but the internet-facing host; see group_vars/pihole/sshd.yml.
 # The jails read Debian-style log files, so the role only supports Debian

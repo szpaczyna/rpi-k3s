@@ -300,6 +300,17 @@ Two distro differences are variables rather than separate templates:
 `sshd_sftp_subsystem_path` (`/usr/lib/openssh/sftp-server` vs
 `/usr/lib64/misc/sftp-server`) and `sshd_service_name` (`ssh` vs `sshd`).
 
+Algorithms are pinned instead of left at the stock defaults, which on the
+fleet's OpenSSH (10.2 and newer) also offer `ecdh-sha2-nistp*` key exchange,
+CTR ciphers (and with them SHA-1 MACs), RSA/ECDSA host keys and `rsa-sha2-*`
+user keys. The pinned lists are `sshd_kex_algorithms` (post-quantum
+`mlkem768x25519-sha256` first), `sshd_ciphers` (AEAD only, so MACs are never
+negotiated), `sshd_host_keys` (only the listed files load, so RSA and ECDSA
+host keys are never offered) and `sshd_pubkey_accepted_algorithms` (Ed25519,
+which covers the machine automation keys). The Gentoo hosts add the
+`ssh_host_mldsa44_ed25519` file through `group_vars/gentoo/sshd.yml`: redpi
+(OpenSSH 10.6) offers it, whitepi (10.5) only after an OpenSSH upgrade.
+
 `tasks/sshd.yml` renders `/etc/ssh/sshd_config` with `validate: /usr/sbin/sshd -t
 -f %s`, so a config sshd cannot parse is never installed. The handler reloads
 rather than restarts, and the role never touches host keys. It uses the `service`
