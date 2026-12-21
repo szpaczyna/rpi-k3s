@@ -20,6 +20,7 @@ AuthenticationMethods publickey
 
 UsePAM yes
 PermitEmptyPasswords no
+AllowUsers root
 
 # Pinned: the stock lists also offer NIST-curve key exchange, CTR ciphers
 # (and with them the SHA-1 MACs), RSA/ECDSA host keys and rsa-sha2 user keys.
@@ -38,6 +39,7 @@ PrintMotd no
 PrintLastLog no
 X11Forwarding no
 PermitTunnel no
+DisableForwarding yes
 
 AcceptEnv {{ sshd_accept_env | join(' ') }}
 
