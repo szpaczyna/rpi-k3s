@@ -320,6 +320,16 @@ operator use.
 rather than restarts, and the role never touches host keys. It uses the `service`
 module, not `systemd`, because the Gentoo hosts run OpenRC.
 
+`tasks/host_cert.yml` signs each host's Ed25519 key with the CA in
+`roles/sshd/files/` (`ssh_host_ca.pub`, private key in `ssh_host_ca.enc.json`)
+and installs `/etc/ssh/ssh_host_ed25519_key-cert.pub`. Principals are the short
+name, the `lan.shpaq.org` FQDN and `ansible_host`; certificates do not expire.
+The role re-signs only when the certificate is missing or no longer matches the
+host key, the CA or the principals, so a reinstalled host gets a new one on its
+first run. The CA key is decrypted into a throwaway `ssh-agent` on the
+controller and never written to disk. Clients trust the CA through an
+`@cert-authority` line in `~/.ssh/known_hosts_ca` from the dotfiles repo.
+
 Tag `sshd` runs the whole role on a host: fail2ban is gated by
 `sshd_fail2ban_enabled`, not by a second tag, since a separate
 `sshd-fail2ban` tag would make `--tags sshd` skip it silently. Inner tasks carry

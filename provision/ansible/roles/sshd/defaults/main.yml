@@ -44,6 +44,15 @@ sshd_pubkey_accepted_algorithms:
   - ssh-ed25519
   - sk-ssh-ed25519@openssh.com
 
+# --- host certificate ---------------------------------------------------------
+# The Ed25519 host key is signed by the CA in files/ssh_host_ca.pub, so clients
+# trust a reinstalled host without a new known_hosts entry. Short names and
+# FQDNs are what the operator types; the IP is what Ansible connects to.
+sshd_host_cert_principals:
+  - "{{ inventory_hostname }}"
+  - "{{ inventory_hostname }}.lan.shpaq.org"
+  - "{{ ansible_host }}"
+
 # --- fail2ban -----------------------------------------------------------------
 # Off everywhere but the internet-facing host; see group_vars/pihole/sshd.yml.
 # The jails read Debian-style log files, so the role only supports Debian
