@@ -1,4 +1,49 @@
 # Changelog
+## [1.2.0](https://github.com/szpaczyna/rpi-k3s/compare/v1.1.1...v1.2.0) (2026-12-23)
+
+
+### Features
+
+* **sshd:** disable forwarding, allow only root, accept FIDO2 keys ([#502](https://github.com/szpaczyna/rpi-k3s/issues/502)) ([2ea3cd6](https://github.com/szpaczyna/rpi-k3s/commit/2ea3cd6f93476ddf2ec2b5921b28ec8f1ca8a5d2))
+* **sshd:** pin key exchange, cipher and host key algorithms ([#501](https://github.com/szpaczyna/rpi-k3s/issues/501)) ([517beaa](https://github.com/szpaczyna/rpi-k3s/commit/517beaac1fc675c4e34cc2657de4fe414c41fe44))
+* **sshd:** sign host keys with an SSH host CA ([#503](https://github.com/szpaczyna/rpi-k3s/issues/503)) ([86cbf84](https://github.com/szpaczyna/rpi-k3s/commit/86cbf84ff83a57f1a8efe597e80acd03e0e8cf0c))
+
+
+### Bug Fixes
+
+* **booklore:** move back to the Temurin base image ([#491](https://github.com/szpaczyna/rpi-k3s/issues/491)) ([94c4924](https://github.com/szpaczyna/rpi-k3s/commit/94c4924a21e5f85b5fdf8bebf2d469cc8b2b1592))
+* **deps:** update ghcr.io/gethomepage/homepage docker tag to v2.11.0 [minor] ([#508](https://github.com/szpaczyna/rpi-k3s/issues/508)) ([10fe06a](https://github.com/szpaczyna/rpi-k3s/commit/10fe06ae178c0048a1ade485d917bb04a6c7511e))
+* **deps:** update ghcr.io/promhippie/dockerhub-exporter docker tag to v2.23.0 [minor] ([#504](https://github.com/szpaczyna/rpi-k3s/issues/504)) ([e6120b2](https://github.com/szpaczyna/rpi-k3s/commit/e6120b2d0f4f33de22b84b7e32933156390b2b90))
+* **deps:** update ghcr.io/unpoller/unpoller docker tag to v5.13.5 [minor] ([#509](https://github.com/szpaczyna/rpi-k3s/issues/509)) ([18d3aa6](https://github.com/szpaczyna/rpi-k3s/commit/18d3aa697da869e2cb24ddedb7f556685ecd3b11))
+* **deps:** update grafana/grafana docker tag to v13.4.1 [patch] ([#506](https://github.com/szpaczyna/rpi-k3s/issues/506)) ([e210db6](https://github.com/szpaczyna/rpi-k3s/commit/e210db6c286fb8cc4ce03d218dfc66ed39abacbd))
+* **deps:** update helm release cert-manager to v1.22.0 [minor] ([#511](https://github.com/szpaczyna/rpi-k3s/issues/511)) ([f11dbd7](https://github.com/szpaczyna/rpi-k3s/commit/f11dbd766552ff2dc2ee3fd60d22e1b25c6ed2d2))
+* **deps:** update helm release grafana to v15.5.1 [patch] ([#505](https://github.com/szpaczyna/rpi-k3s/issues/505)) ([69c7966](https://github.com/szpaczyna/rpi-k3s/commit/69c79663602b426909ff3658afbe748f8b7192b3))
+* **deps:** update helm release grafana to v15.5.3 [patch] ([#507](https://github.com/szpaczyna/rpi-k3s/issues/507)) ([c4ef527](https://github.com/szpaczyna/rpi-k3s/commit/c4ef5277f799f20b8224911322996098777fcc7f))
+* **deps:** update lscr.io/linuxserver/prowlarr docker tag to v3.2.1 [minor] ([#510](https://github.com/szpaczyna/rpi-k3s/issues/510)) ([6081ef1](https://github.com/szpaczyna/rpi-k3s/commit/6081ef1a3323980e141e0b0d7f43bcb030a4ae23))
+* **deps:** update szpaczyn/speedtest-exporter docker tag to v2.2.4 [patch] ([#493](https://github.com/szpaczyna/rpi-k3s/issues/493)) ([382daaa](https://github.com/szpaczyna/rpi-k3s/commit/382daaa21f672821eb178b16239ab2e13823bcbb))
+* **deps:** update szpaczyn/speedtest-exporter docker tag to v2.2.5 ([522a67c](https://github.com/szpaczyna/rpi-k3s/commit/522a67c04d4227bd4276633d4134f996679699cd))
+* **deps:** update szpaczyn/transmission-exporter docker tag to v1.0.4 [patch] ([#498](https://github.com/szpaczyna/rpi-k3s/issues/498)) ([6d2800a](https://github.com/szpaczyna/rpi-k3s/commit/6d2800ac5127693b588a1656dde67f9475810431))
+* **deps:** update szpaczyn/whoops docker tag to v1.5.1 [patch] ([#499](https://github.com/szpaczyna/rpi-k3s/issues/499)) ([93da03d](https://github.com/szpaczyna/rpi-k3s/commit/93da03df1093bd60722304ff4202a9c6f3c6b07b))
+* **deps:** update szpaczyn/whoops docker tag to v1.5.2 ([c477a71](https://github.com/szpaczyna/rpi-k3s/commit/c477a716c698b1a4981fad65a4fa4e68e942284b))
+* **deps:** update vaultwarden/server docker tag to v1.38.0 [minor] ([#500](https://github.com/szpaczyna/rpi-k3s/issues/500)) ([4c1f4e1](https://github.com/szpaczyna/rpi-k3s/commit/4c1f4e15d94fd99e733064f32d366d86e1529c0c))
+
+
+### Miscellaneous
+
+* add Buy Me a Coffee funding link and badge ([#497](https://github.com/szpaczyna/rpi-k3s/issues/497)) ([25665c4](https://github.com/szpaczyna/rpi-k3s/commit/25665c4687943bf94933b20c79871dfa7ea0ab81))
+* remove unused .versionrc.json ([#496](https://github.com/szpaczyna/rpi-k3s/issues/496)) ([12c2235](https://github.com/szpaczyna/rpi-k3s/commit/12c2235cc89a2a682c8e084b7a0a9f552bfb794a))
+
+
+### CI/CD
+
+* capture v-prefixed cert-manager chart version in renovate regex ([98731cc](https://github.com/szpaczyna/rpi-k3s/commit/98731cc221d144a5a316d50aa712c6c2ce7246ea))
+* unify release-please, tests, and Renovate patch labels ([#494](https://github.com/szpaczyna/rpi-k3s/issues/494)) ([96fd8a5](https://github.com/szpaczyna/rpi-k3s/commit/96fd8a5c1e10c1d14f86c9bb054f315ee0334c2f))
+
+
+### Documentation
+
+* update AGENTS.md for all coding agents ([#495](https://github.com/szpaczyna/rpi-k3s/issues/495)) ([b4f7686](https://github.com/szpaczyna/rpi-k3s/commit/b4f768698dd8bee62e69776222f747a55046e52d))
+
 ## [1.1.1](https://github.com/szpaczyna/rpi-k3s/compare/v1.1.0...v1.1.1) (2026-12-19)
 
 
