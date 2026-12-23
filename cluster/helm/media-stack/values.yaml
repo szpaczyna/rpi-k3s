@@ -250,7 +250,7 @@ images:
     tag: "3.1.6"
   prowlarr:
     repository: "lscr.io/linuxserver/prowlarr"
-    tag: "3.1.0"
+    tag: "3.2.1"
   readarr:
     repository: "ghcr.io/pennydreadful/bookshelf"
     tag: "softcover"
