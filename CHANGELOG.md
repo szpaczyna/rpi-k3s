@@ -1,4 +1,17 @@
 # Changelog
+## [1.2.1](https://github.com/szpaczyna/rpi-k3s/compare/v1.2.0...v1.2.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/unpoller/unpoller docker tag to v5.13.6 [patch] ([#513](https://github.com/szpaczyna/rpi-k3s/issues/513)) ([60884ff](https://github.com/szpaczyna/rpi-k3s/commit/60884ff29bc5558b469d64f9a57df73abffe8b0e))
+* **deps:** update szpaczyn/transmission-exporter docker tag to v1.0.5 ([#512](https://github.com/szpaczyna/rpi-k3s/issues/512)) ([a598eba](https://github.com/szpaczyna/rpi-k3s/commit/a598eba24028f02ae8513fe6c64b87ff940fe37e))
+
+
+### Miscellaneous
+
+* **deps:** updated curl to 8.24.0 ([7ac8f38](https://github.com/szpaczyna/rpi-k3s/commit/7ac8f380f5cd8ba7304f0d401cc0b4b61979900f))
+
 ## [1.2.0](https://github.com/szpaczyna/rpi-k3s/compare/v1.1.1...v1.2.0) (2026-12-23)
 
 
