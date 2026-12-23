@@ -15,7 +15,7 @@
       customType: "regex",
       description: "cert-manager chart version, registryUrl pinned to charts.jetstack.io",
       managerFilePatterns: ["/^cluster/helm/cert-manager/deploy$/"],
-      matchStrings: ["VERSION=\"v?(?<currentValue>[0-9][^\"]*)\""],
+      matchStrings: ["VERSION=\"(?<currentValue>v[0-9][^\"]*)\""],
       depNameTemplate: "cert-manager",
       registryUrlTemplate: "https://charts.jetstack.io",
       datasourceTemplate: "helm",
