@@ -5,7 +5,7 @@ NAMESPACE="cert-manager"
 RELEASE_NAME="cert-manager"
 CHART="jetstack/cert-manager"
 
-VERSION="v1.21.1"
+VERSION="v1.22.0"
 REPO_NAME="jetstack"
 REPO_URL="https://charts.jetstack.io"
 
