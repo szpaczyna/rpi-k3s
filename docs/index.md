@@ -29,6 +29,7 @@ layout: default
   - [unifipoller](https://github.com/szpaczyna/rpi-k3s/tree/main/cluster/helm/unifipoller) - UniFi network metrics exporter
   - [version-checker](https://github.com/szpaczyna/rpi-k3s/tree/main/cluster/helm/version-checker) - Deployed image version monitoring
   - [dockerhub-exporter](https://github.com/szpaczyna/rpi-k3s/tree/main/cluster/helm/dockerhub-exporter) - Docker Hub repository metrics exporter
+  - [pihole-exporter](https://github.com/szpaczyna/rpi-k3s/tree/main/cluster/helm/pihole-exporter) - Pi-hole v6 metrics exporter
 
 - System / Infrastructure:
   - [cert-manager](https://github.com/szpaczyna/rpi-k3s/tree/main/cluster/helm/cert-manager) - Automated Let's Encrypt certificates (ACME HTTP-01 via Gateway API)

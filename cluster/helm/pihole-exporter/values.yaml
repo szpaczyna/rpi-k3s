@@ -1,0 +1,63 @@
+---
+replicaCount: 1
+
+image:
+  repository: ghcr.io/nbx3/pihole-exporter
+  tag: "1.2.0"
+  pullPolicy: IfNotPresent
+
+port: 9617
+
+pihole:
+  url: http://10.0.0.2
+  port: 80
+
+# Secret key PIHOLE_PASSWORD holds the Pi-hole application password. The
+# deploy script applies it from secret.enc.yaml.
+existingSecret: pihole-exporter # pragma: allowlist secret
+
+podAnnotations:
+  prometheus.io/path: /metrics
+  prometheus.io/port: "9617"
+  prometheus.io/scrape: "true"
+
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 65534
+  runAsGroup: 65534
+  seccompProfile:
+    type: RuntimeDefault
+
+securityContext:
+  allowPrivilegeEscalation: false
+  capabilities:
+    drop:
+      - ALL
+  readOnlyRootFilesystem: true
+  runAsNonRoot: true
+
+resources:
+  requests:
+    cpu: 10m
+    memory: 32Mi
+  limits:
+    cpu: 100m
+    memory: 128Mi
+
+# /health answers 200 without calling Pi-hole. /metrics would hit the API.
+livenessProbe:
+  httpGet:
+    path: /health
+    port: http
+
+readinessProbe:
+  httpGet:
+    path: /health
+    port: http
+
+nodeSelector:
+  kubernetes.io/role: worker
+
+tolerations: []
+
+affinity: {}

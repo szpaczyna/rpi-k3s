@@ -73,6 +73,7 @@ Retired charts moved to the separate repository
 | [unifipoller](cluster/helm/unifipoller) | UniFi network metrics exporter |
 | [version-checker](cluster/helm/version-checker) | Deployed image version monitoring |
 | [dockerhub-exporter](cluster/helm/dockerhub-exporter) | Docker Hub repository metrics exporter |
+| [pihole-exporter](cluster/helm/pihole-exporter) | Pi-hole v6 metrics exporter |
 
 ### System / Infrastructure
 
