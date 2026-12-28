@@ -55,6 +55,19 @@ instead.
 | Requests / limits | CPU `10m` / `100m`, memory `32Mi` / `128Mi` |
 | Node selector | `kubernetes.io/role: worker` |
 
+## Grafana dashboard
+
+Import [`dashboards/pihole-exporter.json`](dashboards/pihole-exporter.json)
+through **Dashboards > New > Import**. Select the Prometheus datasource when
+Grafana asks for `DS_PROMETHEUS`.
+
+The panels read the `pihole_*` metrics of this exporter, plus
+`node_hwmon_temp_celsius` for `10.0.0.2:9100` (node_exporter on the Pi-hole
+host). The DHCP leases table stays empty while Pi-hole serves no leases.
+
+Grafana's dashboard sidecar is not enabled in this repository, so the JSON is
+for manual import.
+
 ## Deploying
 
 ```sh
