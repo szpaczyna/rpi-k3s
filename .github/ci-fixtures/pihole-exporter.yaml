@@ -1,0 +1,10 @@
+---
+# CI-only placeholder for secret.enc.yaml (never deployed). Without it the pod
+# stays in CreateContainerConfigError. Contains no real secrets.
+apiVersion: v1
+kind: Secret
+metadata:
+  name: pihole-exporter
+type: Opaque
+stringData:
+  PIHOLE_PASSWORD: ci # pragma: allowlist secret

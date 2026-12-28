@@ -10,7 +10,7 @@ CLUSTER_DIR := cluster/helm
 INFRA        := metallb longhorn
 INGRESS      := cert-manager traefik-external lan-cert traefik-internal
 PLATFORM     := local-path-provisioner system-upgrade-controller apps-postgresql media-postgresql middlewares defaultbackend
-MONITORING   := prometheus grafana loki speedtest x509-certificate-exporter unifipoller version-checker dockerhub-exporter
+MONITORING   := prometheus grafana loki speedtest x509-certificate-exporter unifipoller version-checker dockerhub-exporter pihole-exporter
 APPS         := authelia bitwarden booklore gitea gentoo homepage media-stack pihole shpaq-org whoops
 
 COMPONENTS := $(INFRA) $(INGRESS) $(PLATFORM) $(MONITORING) $(APPS)

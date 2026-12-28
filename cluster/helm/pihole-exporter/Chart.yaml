@@ -1,0 +1,6 @@
+apiVersion: v2
+name: pihole-exporter
+description: Prometheus exporter for Pi-hole v6
+type: application
+version: 0.1.0
+appVersion: "1.2.0"
