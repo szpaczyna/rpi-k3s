@@ -5,7 +5,7 @@ clusterDomain: cluster.local
 
 image:
   repository: gitea/gitea
-  tag: 28.5.0
+  tag: 29.0.0
   pullPolicy: IfNotPresent
   rootless: false
 
