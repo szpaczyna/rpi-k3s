@@ -1,11 +1,12 @@
 # Pi-hole Exporter
 
-Deploys `ghcr.io/nbx3/pihole-exporter:1.2.0` into namespace `monitoring`. The
-exporter ([nbx3/pihole-exporter](https://github.com/nbx3/pihole-exporter),
-written in Nim) queries the Pi-hole v6 API and serves metrics on port `9617` at
-`/metrics`. It replaces the same exporter that ran as a service on `10.0.0.2`,
-so metric names and the existing Grafana dashboard stay the same. The image
-is published for `linux/amd64` and `linux/arm64`.
+Deploys `szpaczyn/pihole-exporter:v0.1.0` into namespace `monitoring`. The
+exporter ([szpaczyna/pihole-exporter](https://github.com/szpaczyna/pihole-exporter),
+written in Go) queries the Pi-hole v6 API and serves metrics on port `9617` at
+`/metrics`. It keeps the metric names of
+[nbx3/pihole-exporter](https://github.com/nbx3/pihole-exporter), which this
+chart ran before, and adds a `port` label to the upstream series plus new
+metric families. The image is published for `linux/amd64` and `linux/arm64`.
 
 ## How it reaches Pi-hole
 
@@ -21,7 +22,8 @@ consumes them, so the metrics carry `job="kubernetes-pods"` instead of
 `job="pihole"`. No Service is rendered.
 
 The probes call `/health`, which answers without contacting Pi-hole. The
-exporter caches API responses for 30 seconds (`CACHE_TTL`).
+exporter caches API responses for 30 seconds (`CACHE_TTL`), holds one API
+session and logs it out when the pod stops.
 
 ## Secrets
 
@@ -48,7 +50,7 @@ instead.
 
 | Setting | Value |
 |---|---|
-| Image | `ghcr.io/nbx3/pihole-exporter:1.2.0` |
+| Image | `szpaczyn/pihole-exporter:v0.1.0` |
 | Port | `9617` |
 | Pi-hole target | `http://10.0.0.2:80` |
 | Security context | `runAsNonRoot: true`, `runAsUser: 65534`, RuntimeDefault seccomp, read-only root filesystem |
@@ -57,13 +59,14 @@ instead.
 
 ## Grafana dashboard
 
-Import [`dashboards/pihole-exporter.json`](dashboards/pihole-exporter.json)
+Import the dashboard from the exporter repository,
+[`dashboards/pihole-exporter.json`](https://github.com/szpaczyna/pihole-exporter/blob/v0.1.0/dashboards/pihole-exporter.json),
 through **Dashboards > New > Import**. Select the Prometheus datasource when
-Grafana asks for `DS_PROMETHEUS`.
+Grafana asks for it. The dashboard has uid `pihole-exporter`, so it does not
+replace a dashboard imported from the previous copy in this chart.
 
-The panels read the `pihole_*` metrics of this exporter, plus
-`node_hwmon_temp_celsius` for `10.0.0.2:9100` (node_exporter on the Pi-hole
-host). The DHCP leases table stays empty while Pi-hole serves no leases.
+All panels read `pihole_*` metrics, including the CPU temperature. The DHCP
+leases table stays empty while Pi-hole serves no leases.
 
 Grafana's dashboard sidecar is not enabled in this repository, so the JSON is
 for manual import.
@@ -84,8 +87,9 @@ kubectl -n monitoring get pod -l app.kubernetes.io/name=pihole-exporter -o wide
 kubectl -n monitoring logs deploy/pihole-exporter
 ```
 
-Query `pihole_exporter_scrape_success` in Prometheus. It is `1` when the last
-scrape reached Pi-hole.
+Query `pihole_exporter_scrape_success` in Prometheus. It is `1` when every
+Pi-hole API call of the last scrape succeeded.
+`pihole_exporter_endpoint_up{endpoint}` shows which call failed.
 
 ## Cutover from the host exporter
 
